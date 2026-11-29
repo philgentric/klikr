@@ -23,7 +23,7 @@ $OutputDir        = Join-Path $BuildDir 'jpackage'                     # jpackag
 
 # App metadata
 $AppName         = 'Klikr'
-$AppVersion      = '1.0'
+$AppVersion      = '1.0.1'
 $Vendor          = 'Klikr'
 $Description     = 'Klikr JavaFX application'
 

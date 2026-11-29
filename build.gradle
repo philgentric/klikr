@@ -45,7 +45,7 @@ java {
 
 
 
-version = '1.0' // application_version
+version = '1.0.1' // application_version
 group = 'klikr'
 
 // ---------------------------------------------------------------

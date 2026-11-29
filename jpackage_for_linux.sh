@@ -67,7 +67,7 @@ echo "Packaging with jpackage (--type $PKG_TYPE) ..."
 jpackage \
   --type "$PKG_TYPE" \
   --name Klikr \
-  --app-version 1.0 \
+  --app-version 1.0.1 \
   --vendor "Klikr" \
   --description "Klikr JavaFX application" \
   --input build/libs \

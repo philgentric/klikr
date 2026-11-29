@@ -12,7 +12,7 @@ jpackage \
   --type dmg \
   --mac-entitlements mac-entitlements.plist \
   --name Klikr \
-  --app-version 1.0 \
+  --app-version 1.0.1 \
   --vendor "Klikr" \
   --description "Klikr JavaFX application" \
   --input build/libs \
