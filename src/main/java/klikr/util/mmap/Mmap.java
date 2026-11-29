@@ -24,7 +24,7 @@ public class Mmap
     private final static boolean dbg = false;
     private final static boolean stats_dbg = false;
     private final static boolean ultra_dbg = false;
-    public static volatile Mmap instance;
+    private static volatile Mmap instance;
     private final Map<Integer,Piece> pieces = new ConcurrentHashMap<>();
     private final Map<String, Meta> main_index = new ConcurrentHashMap<>();
     private final Kontext context;
@@ -32,14 +32,27 @@ public class Mmap
     private final Path cache_folder;
     private final Path main_index_file;
     private final ArrayBlockingQueue<Save_and_what> save_queue = new ArrayBlockingQueue<>(1);
+    // only used if stats_dbg == true
     private final Map<String, Integer> usage = new ConcurrentHashMap<>();
 
     //**********************************************************
-    public static Mmap get_instance(int piece_size_in_megabytes, Kontext context)
+    public static Mmap get_instance(Logger logger)
+    //**********************************************************
+    {
+        if ( instance == null )
+        {
+            logger.log_with_stack_trace(Logger.error+"Fatal, you must call create_instance(params) first");
+            return null;
+        }
+        return instance;
+    }
+    //**********************************************************
+    public static Mmap create_instance(int piece_size_in_megabytes, Kontext context)
     //**********************************************************
     {
         if (instance == null)
         {
+            if ( dbg) context.log_with_stack_trace("Mmap instance creation");
             synchronized (Mmap.class)
             {
                 if (instance == null)
@@ -92,11 +105,11 @@ public class Mmap
                             StringBuilder sb = new StringBuilder();
                             sb.append("****************************************\n");
                             for (Map.Entry<String, Meta> e : main_index.entrySet()) {
-                                sb.append(e.getKey()).append(" type: ").append(e.getValue().getClass().getName()).append("\n");
+                                sb.append("Mmap item key:").append(e.getKey()).append(" type: ").append(e.getValue().getClass().getName()).append("\n");
                             }
                             sb.append("****************************************\n");
                             for (Map.Entry<String, Integer> e : usage.entrySet()) {
-                                sb.append(e.getKey()).append(" used: ").append(e.getValue()).append("\n");
+                                sb.append("Mmap USAGE key:").append(e.getKey()).append(" used: ").append(e.getValue()).append("\n");
                             }
                             sb.append("****************************************\n");
                             context.log(sb.toString());

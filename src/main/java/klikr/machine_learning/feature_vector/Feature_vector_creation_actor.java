@@ -54,7 +54,7 @@ public class Feature_vector_creation_actor implements Actor
         {
             if ( dbg) image_feature_vector_message.context.log("Feature_vector_creation_actor aborting "+image_feature_vector_message.path);
             if ( cl != null) cl.release();
-            Mmap.instance.save_index();
+            Mmap.get_instance(image_feature_vector_message.context.logger()).save_index();
             return "aborted";
         }
 
@@ -64,8 +64,8 @@ public class Feature_vector_creation_actor implements Actor
         if ( fv.isEmpty())
         {
             image_feature_vector_message.context.log("Warning: fv source failed for "+ image_feature_vector_message.path);
-            Mmap.instance.save_index();
-            return "Warning: embeddings server failed";
+            Mmap.get_instance(image_feature_vector_message.context.logger()).save_index();
+            return "Warning: fv source failed";
         }
         //image_feature_vector_message.logger.log("OK: fv made by source");
         image_feature_vector_message.feature_vector_cache.inject(image_feature_vector_message.path,fv.get());

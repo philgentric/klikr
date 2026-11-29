@@ -356,7 +356,7 @@ public class Similarity_cache implements Clearable_RAM_cache
             hourglass.ifPresent(Hourglass::close);
             context.log("similarity cache interrupted" + e);
         }
-        Mmap.instance.save_index();
+        Mmap.get_instance(context.logger()).save_index();
         similarities.save_whole_cache_to_disk();
         hourglass.ifPresent(Hourglass::close);
     }

@@ -379,7 +379,7 @@ TODO:
             {
                 Image_and_properties icon = null;
                Optional<Image_and_properties> op;
-               op = Mmap.instance.read_image_as_file(icon_ID);
+               op = Mmap.get_instance(context.logger()).read_image_as_file(icon_ID);
                icon = op.orElse(null);
                if( dbg)
                {
@@ -392,7 +392,7 @@ TODO:
             {
                 Image_and_properties icon = null;
                 Optional<Image_and_properties> op;
-                op = Mmap.instance.read_image_as_file(icon_ID);
+                op = Mmap.get_instance(context.logger()).read_image_as_file(icon_ID);
                 icon = op.orElse(null);
                 if( dbg) {
                     context.log("Icon caching, READ of icon from mmap, as file");
@@ -404,7 +404,7 @@ TODO:
             {
                 if (use_pixels_in_mmap)
                 {
-                    Optional<Image_and_properties> op = Mmap.instance.read_image_as_pixels(icon_ID);
+                    Optional<Image_and_properties> op = Mmap.get_instance(context.logger()).read_image_as_pixels(icon_ID);
                     if( dbg)
                     {
                         if (op.isPresent()) context.log("Icon caching, READ of icon from mmap, as pixels");
@@ -413,7 +413,7 @@ TODO:
                 }
                 else
                 {
-                    Optional<Image_and_properties> op = Mmap.instance.read_image_as_file(icon_ID);
+                    Optional<Image_and_properties> op = Mmap.get_instance(context.logger()).read_image_as_file(icon_ID);
                     if( dbg)
                     {
                         if (op.isPresent()) context.log("Icon caching, READ of icon from mmap, as file");
@@ -706,7 +706,7 @@ TODO:
             {
                 case video:
                 {
-                    Mmap.instance.write_image_as_file(icon_path, true, delete_on_end);
+                    Mmap.get_instance(context.logger()).write_image_as_file(icon_path, true, delete_on_end);
                     if ( dbg) context.log("Icon caching, WROTE icon as file to disk :" + icon_path + " w=" + icon_from_cache.image().getWidth() + " h=" + icon_from_cache.image().getHeight());
                 }
                 break;
@@ -763,7 +763,7 @@ TODO:
                                 context.log_with_stack_trace_from_throwable("",e);
                                 return;
                             }
-                            Mmap.instance.write_image_as_file(icon_path, true, delete_on_end);
+                            Mmap.get_instance(context.logger()).write_image_as_file(icon_path, true, delete_on_end);
                             if (dbg)
                                 context.log("Icon caching, WROTE GIF as file to mmap :" + icon_path + " w=" + icon_factory_request.icon_size + " h=" + icon_factory_request.icon_size);
                         }
@@ -782,7 +782,7 @@ TODO:
                                 // for pdf, the png has been made on disk, it must be deleted to save disk space
                                 on_end = delete_on_end;
                             }
-                            if (!Mmap.instance.write_image_as_pixels(icon_path.toAbsolutePath().toString(), icon_from_cache, true, on_end))
+                            if (!Mmap.get_instance(context.logger()).write_image_as_pixels(icon_path.toAbsolutePath().toString(), icon_from_cache, true, on_end))
                             {
                                 Exif_metadata_extractor extractor = new Exif_metadata_extractor(icon_path,context);
                                 double how_many_pixels = icon_from_cache.image().getWidth()*icon_from_cache.image().getHeight();
@@ -799,7 +799,7 @@ TODO:
                                 Static_image_utilities.write_png_to_disk(icon_from_cache, icon_path, context.logger());
                             }
                             // then we save the file in mmap
-                            Mmap.instance.write_image_as_file(icon_path, true, delete_on_end);
+                            Mmap.get_instance(context.logger()).write_image_as_file(icon_path, true, delete_on_end);
                             if ( dbg) context.log("Icon caching, WROTE image as file to cache :" + icon_path + " w=" + icon_from_cache.image().getWidth() + " h=" + icon_from_cache.image().getHeight());
                         }
                     }

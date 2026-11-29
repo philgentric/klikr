@@ -35,6 +35,8 @@ public class Feature_vector_cache implements Clearable_RAM_cache
 {
     private final static boolean ultra_dbg = false;
     public final static boolean dbg = false;
+    public final static boolean simple_dbg = false;
+
     protected final Logger logger;
     protected final String tag;
 
@@ -45,7 +47,7 @@ public class Feature_vector_cache implements Clearable_RAM_cache
     private final Feature_vector_creation_actor feature_vector_creation_actor;
 
     private final int instance_number;
-    private static AtomicInteger instance_number_generator = new AtomicInteger(0);
+    private static final AtomicInteger instance_number_generator = new AtomicInteger(0);
     public static long start = System.nanoTime();
     static LongAdder tx_count = new LongAdder();
     static LongAdder SUM_dur_us = new LongAdder(); // microseconds
@@ -98,7 +100,7 @@ public class Feature_vector_cache implements Clearable_RAM_cache
         the_cache.clear();
         */
         //mmap_index.clear();
-        if (dbg) logger.log("feature vector cache file cleared");
+        if (dbg) logger.log("feature vector cache file NOTHING cleared");
         return returned;
     }
 
@@ -144,11 +146,11 @@ public class Feature_vector_cache implements Clearable_RAM_cache
         }
         */
         // look in mmap
-        byte[] bytes = Mmap.instance.read_bytes(key);
+        byte[] bytes = Mmap.get_instance(context.logger()).read_bytes(key);
         if (bytes != null) {
             Feature_vector feature_vector = new Feature_vector_double(bytes_to_doubles(bytes),"from_mmap_cache");
             //the_cache.put(key, feature_vector);  // Promote to RAM cache
-            if (dbg) logger.log("feature_vector loaded from mmap for " + p);
+            if (simple_dbg) logger.log("feature_vector loaded from mmap for " + p);
             if (tr != null) tr.has_ended("loaded from mmap", null);
             return feature_vector;
         }
@@ -161,7 +163,7 @@ public class Feature_vector_cache implements Clearable_RAM_cache
             return null;
         }
 
-        if ( dbg) logger.log("going to make feature_vector for "+p);
+        if ( simple_dbg) logger.log("going to make feature_vector for "+p);
 
         Feature_vector_build_message imp = new Feature_vector_build_message(p,this,context);
         if ( wait_if_needed)
@@ -171,7 +173,7 @@ public class Feature_vector_cache implements Clearable_RAM_cache
             feature_vector_creation_actor.run(imp); // blocking call
             if (tr != null) tr.has_ended("done after blocking", null);
             //Feature_vector x = the_cache.get(key_from_path(p));
-            byte[] the_bytes = Mmap.instance.read_bytes(key_from_path(p));
+            byte[] the_bytes = Mmap.get_instance(context.logger()).read_bytes(key_from_path(p));
             if ( the_bytes == null)
             {
                 logger.log(Logger.error+"PANIC null Feature_vector in cache after blocking call for "+p);
@@ -205,7 +207,7 @@ public class Feature_vector_cache implements Clearable_RAM_cache
         if (fv instanceof Feature_vector_double fvd)
         {
             byte[] bytes = doubles_to_bytes(fvd.features);
-            Mmap.instance.write_bytes(key, bytes, true);
+            Mmap.get_instance(logger).write_bytes(key, bytes, true);
         }
         else
         {
@@ -225,7 +227,7 @@ public class Feature_vector_cache implements Clearable_RAM_cache
         for ( Path p : paths)
         {
             String key = key_from_path(p);
-            byte[] bytes= Mmap.instance.read_bytes(key);
+            byte[] bytes= Mmap.get_instance(logger).read_bytes(key);
             if ( bytes == null)
             {
                 missing.add(p);
@@ -307,7 +309,7 @@ public class Feature_vector_cache implements Clearable_RAM_cache
             logger.log("Paths_and_feature_vectors from_disk interrupted:"+e);
         }
 
-        Mmap.instance.save_index();
+        Mmap.get_instance(logger).save_index();
         print_embeddings_stats(logger);
 
     }

@@ -464,32 +464,32 @@ public class Image_window
             });
         }
         {
-            // slide show slow down
+            // slide show slow down 1
+            slow_down_scan = new KeyCodeCombination(KeyCode.LEFT, KeyCombination.META_DOWN);
+            scene.getAccelerators().put(slow_down_scan, () -> {
+                if (dbg) context.log("character is meta + <- = slowdown scan");
+                if (is_slide_show_running()) slow_down();
+            });
+        }{
+            // slide show slow down 2
             KeyCombination kc = new KeyCodeCombination(KeyCode.LEFT,KeyCombination.CONTROL_DOWN);
             scene.getAccelerators().put(kc, () -> {
                 if (dbg) context.log("character is ctrl + <- = slowdown scan");
                 if (is_slide_show_running()) slow_down();
             });
         }
+
         {
-            // slide show speed up
-            speed_up_scan = new KeyCodeCombination(KeyCode.RIGHT,KeyCombination.CONTROL_DOWN);
+            // slide show speed up 1
+            speed_up_scan = new KeyCodeCombination(KeyCode.RIGHT,KeyCombination.META_DOWN);
             scene.getAccelerators().put(speed_up_scan, () -> {
                 if (dbg) context.log("character is ctrl + -> = speed up scan");
-                if (is_slide_show_running()) slow_down();
+                if (is_slide_show_running()) speed_up();
             });
         }
         {
-            // slide show slow down
-            slow_down_scan = new KeyCodeCombination(KeyCode.LEFT,KeyCombination.META_DOWN);
-            scene.getAccelerators().put(slow_down_scan, () -> {
-                if (dbg) context.log("character is meta + <- = slowdown scan");
-                if (is_slide_show_running()) slow_down();
-            });
-        }
-        {
-            // slide show speed up
-            KeyCombination kc = new KeyCodeCombination(KeyCode.RIGHT,KeyCombination.META_DOWN);
+            // slide show speed up 2
+            KeyCombination kc = new KeyCodeCombination(KeyCode.RIGHT,KeyCombination.CONTROL_DOWN);
             scene.getAccelerators().put(kc, () -> {
                 if (dbg) context.log("character is meta + -> = speed up scan");
                 if (is_slide_show_running()) speed_up();

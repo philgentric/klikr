@@ -62,7 +62,7 @@ public enum Cache_folder
             total += dc.bytes();
         }
 
-        total += Mmap.instance.clear_cache();
+        total += Mmap.get_instance(context.logger()).clear_cache();
 
         String size_in_bytes = Static_files_and_paths_utilities.get_1_line_string_for_byte_data_size(total,context);
         context.log("\n\n"+ Logger.ok+" Total cleared disk bytes: " + size_in_bytes+"\n\n");

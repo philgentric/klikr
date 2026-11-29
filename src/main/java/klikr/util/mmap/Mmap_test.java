@@ -41,7 +41,7 @@ public class Mmap_test extends Application
         stage.show();
         Logger logger = new Simple_logger();
         Kontext context = new Kontext(stage,null,logger);
-        Mmap mmap = Mmap.get_instance(100, context);
+        Mmap mmap = Mmap.create_instance(100, context);
         mmap.clear_cache();
         {
             String tag1 = "src/main/resources/icons/Breton.png";

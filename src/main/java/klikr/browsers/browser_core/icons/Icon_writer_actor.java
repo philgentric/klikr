@@ -29,7 +29,7 @@ public class Icon_writer_actor implements Actor
 	// dbg_names is super useful to debug this feature BUT it has a major caveat:
 	// folders with [whatever] in the name will not have an animated icon
 
-	public static Mmap mmap;
+	private static Mmap mmap;
 	Path cache_dir;
 	private final Kontext context;
 	//**********************************************************
@@ -41,7 +41,7 @@ public class Icon_writer_actor implements Actor
 		cache_dir = cache_dir_;
 		if ( use_mmap)
 		{
-			mmap = Mmap.get_instance(100, context);
+			mmap = Mmap.create_instance(100, context);
 		}
 	}
 

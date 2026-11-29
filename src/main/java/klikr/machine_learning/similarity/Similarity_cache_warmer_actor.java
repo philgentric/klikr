@@ -85,7 +85,7 @@ public class Similarity_cache_warmer_actor implements Actor
             }
             if (browser_aborter.should_abort())
             {
-                Mmap.instance.save_index();
+                Mmap.get_instance(context.logger()).save_index();
                 return "aborted";
             }
 

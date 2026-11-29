@@ -47,7 +47,7 @@ public class Window_manager
             if ( Feature_cache.get(Feature.Enable_mmap_caching))
             {
                 CountDownLatch cdl = new CountDownLatch(1);
-                Mmap.instance.save_index(new Save_and_what(cdl));
+                Mmap.get_instance(context.logger()).save_index(new Save_and_what(cdl));
                 try {
                     cdl.await();
                 } catch (InterruptedException e) {
