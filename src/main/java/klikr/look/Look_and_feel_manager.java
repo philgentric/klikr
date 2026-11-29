@@ -85,7 +85,7 @@ public class Look_and_feel_manager
         boolean and_save = false;
         if (style_s == null)
         {
-            // DEFAULT STYLE, first time klik is launched on the platform
+            // DEFAULT STYLE, first time klikr is launched on the platform
             look_and_feel_style = Look_and_feel_style.light;
             and_save = true;
         }

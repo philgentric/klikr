@@ -34,7 +34,7 @@ public class Feature_cache
 
     static {
         //System.out.println("Feature_cache init");
-        // read from disk, the first time klik is run
+        // read from disk, the first time klikr is run
         // there is nothing on disk, values are defaulted
         // some to true, some to false
         for (Feature f : Feature.values())

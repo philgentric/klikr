@@ -9,9 +9,9 @@ sdk install java 25.fx-zulu
 
 2. Enjoy!
 
-start klik 'standalone' with:
+start klikr 'standalone' with:
 
-gradle klik
+gradle klikr
 
 start audio_player 'standalone' with:
 

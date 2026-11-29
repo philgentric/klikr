@@ -107,7 +107,7 @@ public class Guess_file_type
     //
     // .DS_Store is similar: this is metadata for the MAC Finder (one file per folder)
     //
-    // .color is klik specific: when present, it is the color tag for a folder
+    // .color is klikr specific: when present, it is the color tag for a folder
     private static final String[] invisible_if_starts_with = {".", "._", ".DS_Store", ".color"};
     //private static final String[] invisible_if_ends_with = {".properties",".prototype"};
 

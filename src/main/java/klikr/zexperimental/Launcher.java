@@ -53,11 +53,11 @@ import java.util.function.Consumer;
 // (which the audio player listen to for requests to play songs or playlists),
 // then it sends a NOT_STARTED message to the launcher, and the launcher pops up a warning..
 //
-// launching a new klik instance is not supposed to fail (it may not be a good idea in the sense that
-// klik can have as many windows as one wants, but launching a new instance of klik has advantages;
+// launching a new klikr instance is not supposed to fail (it may not be a good idea in the sense that
+// klikr can have as many windows as one wants, but launching a new instance of klikr has advantages;
 // for example it is immune to the agressive use of ESC by the user)
 //
-// UI changes are originating from one klik browser instance, they are sent to the launcher,
+// UI changes are originating from one klikr browser instance, they are sent to the launcher,
 // which then propagates them to the audio player, on the audio player port
 
 //**********************************************************
@@ -119,7 +119,7 @@ public class Launcher extends Application implements UI_change_target
         Scene scene = new Scene(main);
         define_UI();
 
-        context.setTitle("Klik "+launcher);
+        context.setTitle("Klikr "+launcher);
         context.get_Stage().setScene(scene);
         context.get_Stage().show();
         context.get_Stage().requestFocus(); // trying to make sure it comes on top

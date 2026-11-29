@@ -34,7 +34,7 @@ public 	class Old_and_new_Path
 		old_Path = old_path;
         // make sure new_path CANNOT be null
         if (new_path == null) {
-            System.out.println(Stack_trace_getter.get_stack_trace("new_path is null. DONT do this, if you want to delete forever something instead of moving it to klik trash, use Command.command_delete_forever"));
+            System.out.println(Stack_trace_getter.get_stack_trace("new_path is null. DONT do this, if you want to delete forever something instead of moving it to klikr trash, use Command.command_delete_forever"));
             throw new IllegalArgumentException("new_path cannot be null");
         }
 		new_Path = new_path;

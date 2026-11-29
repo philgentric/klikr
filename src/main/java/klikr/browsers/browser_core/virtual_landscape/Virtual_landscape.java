@@ -2667,7 +2667,7 @@ BOOKMARK
                 event -> show_how_many_files_deep_in_each_folder(), context_menu, context);
         Menu_items.add_menu_item_for_context_menu("Show_Each_Folder_Total_Size",true, null, event -> show_total_size_deep_in_each_folder(),
                 context_menu, context);
-        Menu_items.add_menu_item_for_context_menu("About_klik",true,null, event -> About_klikr_stage.show(context),context_menu,
+        Menu_items.add_menu_item_for_context_menu("About_klikr",true,null, event -> About_klikr_stage.show(context),context_menu,
                 context);
         EventHandler<ActionEvent> xx = event -> {redraw_fx(true,"refresh",true); refresh.getDisplayText();};
 
@@ -3257,7 +3257,7 @@ BOOKMARK
                 }
             }
         }
-        context.log(Logger.ok+" Klik start time = " + (System.currentTimeMillis() - Klikr_application.start_time) + " ms");
+        context.log(Logger.ok+" Klikr start time = " + (System.currentTimeMillis() - Klikr_application.start_time) + " ms");
     }
 
     //**********************************************************

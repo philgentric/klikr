@@ -241,7 +241,7 @@ public class Klikr_application extends Application
         String how_many_times = Shared_services.main_properties().get("HOW_MANY_TIMES");
         if ( how_many_times != null) count = Integer.parseInt(how_many_times);
         count ++;
-        logger.log("Q: How many times Klik was started ? A: "+count);
+        logger.log("Q: How many times Klikr was started ? A: "+count);
         Shared_services.main_properties().set_and_save(String_constants.HOW_MANY_TIMES,""+count);
         if ( count> 10)
         {

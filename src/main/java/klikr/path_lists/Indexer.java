@@ -30,7 +30,7 @@ difficulties arise because
 - a file may be deleted ( like a real "not trash folder" deletion)
 
 Any of this can be from 2 different origins:
-- internally: from actions generated in THIS instance of klik (but a different browser instance typically?)
+- internally: from actions generated in THIS instance of klikr (but a different browser instance typically?)
 - "behind our back" the file system may be changing, for example the user has another file manager open
  (or another instance of klik) and is renaming/moving/deleting etc
 

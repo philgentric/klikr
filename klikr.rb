@@ -1,4 +1,4 @@
-class Klik < Formula
+class Klikr < Formula
   desc "A picture-oriented file browser (JavaFX application)"
   homepage "https://github.com/philgentric/klikr"
   url "https://github.com/philgentric/klikr.git",

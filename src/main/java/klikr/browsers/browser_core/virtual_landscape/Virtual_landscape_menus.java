@@ -1,7 +1,7 @@
 // Copyright (c) 2025 Philippe Gentric
 // SPDX-License-Identifier: MIT
 
-//SOURCES ../About_klik_stage.java
+//SOURCES ../About_klikr_stage.java
 //SOURCES ../Icon_size.java
 //SOURCES ../../image_ml/face_recognition/Python_HTML_Face_recognition_service.java
 //SOURCES ../../image_ml/ML_servers_util.java
@@ -2021,7 +2021,7 @@ public class Virtual_landscape_menus
         l.add(new Line_for_info_stage(false,"into the DESTINATION folder"));
         l.add(new Line_for_info_stage(false,"It obfuscates all files in the destination"));
         l.add(new Line_for_info_stage(false,"You will be asked for a pin code"));
-        l.add(new Line_for_info_stage(false,"You can have multiple pin codes, but at any point of time, klik uses only one"));
+        l.add(new Line_for_info_stage(false,"You can have multiple pin codes, but at any point of time, klikr uses only one"));
         l.add(new Line_for_info_stage(false,"If the pin code is not the good one the images are not displayed"));
         l.add(new Line_for_info_stage(false,"WARNING: this is encryption, if you forget your pin code, recovering your files will be painful"));
         l.add(new Line_for_info_stage(false,"(recovery: someone will have to make a brute force attack code i.e. try all possible pin codes!)"));
