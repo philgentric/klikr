@@ -8,7 +8,7 @@ import javafx.collections.ObservableList;
 import javafx.geometry.Rectangle2D;
 import javafx.stage.Screen;
 import klikr.browsers.*;
-import klikr.browsers.browser_core.comparators.Last_access_comparator;
+import klikr.util.comparators.Last_access_comparator;
 import klikr.browsers.browser_core.virtual_landscape.Scroll_position_cache;
 import klikr.browsers.browser_core.virtual_landscape.Shutdown_target;
 import klikr.path_lists.Path_list_provider;

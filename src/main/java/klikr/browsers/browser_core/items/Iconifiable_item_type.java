@@ -6,7 +6,6 @@ package klikr.browsers.browser_core.items;
 import klikr.util.Kontext;
 import klikr.util.files_and_paths.Extensions;
 import klikr.util.files_and_paths.Guess_file_type;
-import klikr.util.log.Stack_trace_getter;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -60,7 +59,7 @@ public enum Iconifiable_item_type
         String extension = Extensions.get_extension(path.getFileName().toString());
         if (Guess_file_type.is_this_extension_a_video(extension)) return video;
         if (Guess_file_type.is_this_extension_a_pdf(extension)) return pdf;
-        /* this WAY too expensive !!!
+        /* this WAY is too expensive !!!
         if (Guess_file_type.is_this_path_a_animated_gif(path, owner,aborter,logger))
         {
             return animated_gif;

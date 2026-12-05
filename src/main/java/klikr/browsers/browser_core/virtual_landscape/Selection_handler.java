@@ -10,7 +10,7 @@ import javafx.scene.layout.Background;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
-import klikr.browsers.browser_core.Drag_and_drop;
+import klikr.util.Drag_and_drop;
 import klikr.browsers.browser_core.items.Item;
 import klikr.look.Look_and_feel;
 import klikr.look.Look_and_feel_manager;

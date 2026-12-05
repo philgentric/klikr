@@ -9,12 +9,10 @@
 
 package klikr.util.animated_gifs;
 
-import javafx.stage.Window;
 import klikr.settings.String_constants;
-import klikr.util.External_application;
+import klikr.top.External_application;
 import klikr.util.Kontext;
 import klikr.util.execute.Execute_result;
-import klikr.util.execute.actor.Aborter;
 import klikr.util.execute.actor.Actor_engine;
 import klikr.settings.boolean_features.Booleans;
 import klikr.util.files_and_paths.*;

@@ -247,6 +247,7 @@ public class System_open_actor implements Actor
             //  trick: we hide the app for a while
             Platform.runLater(() -> {
                 som.context.get_Stage().hide();
+                som.context.log("Hide window");
             });
         }
 
@@ -257,10 +258,11 @@ public class System_open_actor implements Actor
         if ( !res.status())
         {
             som.context.log("open with "+os.name()+" failed:\n"+ res.output() +"\n\n\n");
-            return false;
         }
-        som.context.log("\n\n\n open with "+os.name()+" output :\n"+ res.output() +"\n\n\n");
-
+        else
+        {
+            som.context.log("\n\n\n" + os.name() + " call system to open file finished, output :\n" + res.output() + "\n\n\n");
+        }
 
         if (os == Operating_system.MacOS)
         {
@@ -277,6 +279,7 @@ public class System_open_actor implements Actor
                 Platform.runLater(() ->
                 {
                     som.context.get_Stage().show();
+                    som.context.log("show window");
                     som.context.get_Stage().setOpacity(0.3);
                 });
                 try {

@@ -31,7 +31,7 @@ import javafx.util.Duration;
 import klikr.Window_builder;
 import klikr.Window_type;
 import klikr.browsers.Browser_for_song_playlist;
-import klikr.browsers.browser_core.Drag_and_drop;
+import klikr.util.Drag_and_drop;
 import klikr.path_lists.Move_provider;
 import klikr.browsers.browser_core.Window_manager;
 import klikr.look.Look_and_feel_manager;
@@ -50,7 +50,6 @@ import klikr.util.Shared_services;
 import klikr.util.execute.actor.Aborter;
 import klikr.util.execute.actor.Actor_engine;
 import klikr.util.log.Logger;
-import klikr.util.log.Stack_trace_getter;
 import klikr.util.ui.progress.Hourglass;
 import klikr.util.ui.progress.Progress_window;
 

@@ -6,7 +6,7 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-import klikr.browsers.browser_core.Image_and_properties;
+import klikr.util.images.Image_and_properties;
 import klikr.util.Kontext;
 import klikr.util.log.Logger;
 import klikr.util.log.Simple_logger;

@@ -6,7 +6,7 @@ package klikr.path_lists;
 import klikr.browsers.browser_core.virtual_landscape.Image_found;
 import klikr.settings.String_constants;
 import klikr.settings.boolean_features.Booleans;
-import klikr.util.External_application;
+import klikr.top.External_application;
 import klikr.util.Kontext;
 import klikr.util.execute.Execute_command;
 import klikr.util.execute.Execute_result;

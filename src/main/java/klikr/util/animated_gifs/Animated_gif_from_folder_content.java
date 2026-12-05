@@ -6,19 +6,19 @@
 package klikr.util.animated_gifs;
 
 import javafx.stage.Window;
-import klikr.util.External_application;
-import klikr.browsers.browser_core.icons.image_properties_cache.Image_properties;
+import klikr.top.External_application;
+import klikr.util.images.Image_properties;
 import klikr.util.Kontext;
 import klikr.util.cache.Cache_folder;
 import klikr.util.cache.Klikr_cache;
 import klikr.util.execute.Execute_result;
 import klikr.browsers.browser_core.virtual_landscape.Path_comparator_source;
 import klikr.path_lists.Path_list_provider;
-import klikr.browsers.browser_core.comparators.Aspect_ratio_comparator;
+import klikr.util.comparators.Aspect_ratio_comparator;
 import klikr.settings.*;
 import klikr.settings.boolean_features.Booleans;
 import klikr.util.execute.Execute_command;
-import klikr.util.image.icon_cache.Icon_caching;
+import klikr.util.cache.Icon_caching;
 
 import java.io.File;
 import java.nio.file.Files;

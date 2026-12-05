@@ -6,7 +6,6 @@ import klikr.util.Kontext;
 import klikr.util.execute.actor.Executor;
 import klikr.util.files_and_paths.Static_files_and_paths_utilities;
 import klikr.util.log.Logger;
-import klikr.util.log.Stack_trace_getter;
 
 import java.io.*;
 import java.net.*;

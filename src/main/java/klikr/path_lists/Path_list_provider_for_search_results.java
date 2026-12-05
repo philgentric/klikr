@@ -358,10 +358,10 @@ public class Path_list_provider_for_search_results implements Path_list_provider
         List<Path> path_set = path_sets.computeIfAbsent(keys, (s) -> new ArrayList<>());
         path_set.add(sr.path());
 
-        if ( is_max) context.log("plpfsr is max for : " + keys);
+        if (dbg) if ( is_max) context.log("plpfsr is max for : " + keys);
         //make_one_button(keys, is_max, sr.path(),window);
         for (Path p : path_set) {
-            context.log("plpfsr adding: " + p.toAbsolutePath().toString());
+            if (dbg) context.log("plpfsr adding: " + p.toAbsolutePath().toString());
             paths.add(p.toAbsolutePath().toString());
         }
         redraw("plpfsr inject_search_results");

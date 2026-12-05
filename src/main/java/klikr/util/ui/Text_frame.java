@@ -137,9 +137,9 @@ public class Text_frame
             Logger logger)
     //**********************************************************
     {
-        init("",logger);
         this.the_path = null;
         this.the_lines = the_lines;
+        init("",logger);
 
     }
 

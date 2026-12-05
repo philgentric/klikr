@@ -10,7 +10,7 @@
 package klikr.machine_learning.deduplication;
 
 import javafx.application.Application;
-import klikr.browsers.browser_core.icons.image_properties_cache.Image_properties;
+import klikr.util.images.Image_properties;
 import klikr.util.Kontext;
 import klikr.util.cache.Klikr_cache;
 import klikr.util.execute.actor.Aborter;

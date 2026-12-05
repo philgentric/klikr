@@ -19,7 +19,7 @@ import klikr.util.Check_remaining_RAM;
 import klikr.util.Kontext;
 import klikr.util.Shared_services;
 import klikr.look.Look_and_feel_manager;
-import klikr.util.Simple_json_parser;
+import klikr.machine_learning.old_python_via_html_ML.Simple_json_parser;
 import klikr.util.execute.actor.Actor_engine;
 import klikr.util.log.Logger;
 

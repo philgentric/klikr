@@ -3,10 +3,8 @@
 
 package klikr.change.undo;
 
-import javafx.stage.Window;
 import klikr.settings.*;
 import klikr.util.Kontext;
-import klikr.util.Shared_services;
 import klikr.change.active_list_stage.Datetime_to_signature_source;
 import klikr.look.my_i18n.My_I18n;
 import klikr.change.old_and_new.Command;
@@ -29,14 +27,14 @@ public class Undo_core implements Datetime_to_signature_source
     static final boolean ultra_dbg = false;
     private static final String key_base = "undo_item_"; // name of items about this in properties file
     public static final String HOW_MANY = "_how_many";
-    private static File_storage properties;
+    private static File_storage file_storage;
 
     //**********************************************************
     public Undo_core(String undo_filename, Kontext context)
     //**********************************************************
     {
         this.context = context;
-        properties = new File_storage_using_Properties("Undo DB", undo_filename, true, context);
+        file_storage = new File_storage_using_Properties("Undo DB", undo_filename, true, context);
         List<Undo_item> l = read_all_undo_items_from_disk();
         if (dbg) context.log("undo store "+l.size()+" items loaded from "+undo_filename);
     }
@@ -157,7 +155,7 @@ public class Undo_core implements Datetime_to_signature_source
         String s1 = My_I18n.get_I18n_string("Warning_delete_undo", context);
         if (!Popups.popup_ask_for_confirmation(Logger.warning+" "+ s1, "", context)) return;
 
-        List<String> set = properties.get_all_keys();
+        List<String> set = file_storage.get_all_keys();
 
 
         for ( String k : set)
@@ -166,49 +164,49 @@ public class Undo_core implements Datetime_to_signature_source
             if (!k.endsWith(HOW_MANY)) continue;
 
             UUID index = extract_index(k,context);
-            int number_of_oan = Integer.parseInt(properties.get(k));
+            int number_of_oan = Integer.parseInt(file_storage.get(k));
             if ( dbg) context.log("\nremove_all_undo_items_from_property_file index = "+index+" has "+number_of_oan+ " oans");
             {
                 String key = generate_key_for_datetime(index);
-                String new_path_string = properties.get(key);
+                String new_path_string = file_storage.get(key);
                 if ( new_path_string != null)
                 {
                     if ( dbg) context.log("removed: "+key);
-                    properties.remove(key);
+                    file_storage.remove(key);
                 }
             }
             {
                 String key = generate_key_for_how_many_oans(index);
-                String new_path_string = properties.get(key);
+                String new_path_string = file_storage.get(key);
                 if ( new_path_string != null)
                 {
                     if ( dbg) context.log("removed: "+key);
-                    properties.remove(key);
+                    file_storage.remove(key);
                 }
             }
             for (int j = 0 ;j < number_of_oan; j++)
             {
                 {
                     String key = generate_key_for_old_path(index, j);
-                    String old_path_string = properties.get(key);
+                    String old_path_string = file_storage.get(key);
                     if (old_path_string != null)
                     {
                         if ( dbg) context.log("removed: "+key);
-                        properties.remove(key);
+                        file_storage.remove(key);
                     }
                 }
                 {
                     String key = generate_key_for_new_path(index, j);
-                    String new_path_string = properties.get(key);
+                    String new_path_string = file_storage.get(key);
                     if ( new_path_string != null)
                     {
                         if ( dbg) context.log("removed: "+key);
-                        properties.remove(key);
+                        file_storage.remove(key);
                     }
                 }
             }
         }
-        properties.save_to_disk();
+        file_storage.save_to_disk();
     }
 
 
@@ -221,7 +219,7 @@ public class Undo_core implements Datetime_to_signature_source
         Status stt = Status.move_done;
 
         List<Undo_item> returned = new ArrayList<>();
-        List<String> all_keys = properties.get_all_keys();
+        List<String> all_keys = file_storage.get_all_keys();
         context.log("undo properties has "+all_keys.size()+" keys");
 
         for ( String k : all_keys)
@@ -237,9 +235,9 @@ public class Undo_core implements Datetime_to_signature_source
                 continue;
             }
             UUID index = extract_index(k,context);
-            int number_of_oan = Integer.parseInt(properties.get(k));
+            int number_of_oan = Integer.parseInt(file_storage.get(k));
             if ( dbg) context.log("      undo item, index = "+index+" has "+number_of_oan+ " oans");
-            String datetime_string = properties.get(generate_key_for_datetime(index));
+            String datetime_string = file_storage.get(generate_key_for_datetime(index));
             if ( datetime_string == null)
             {
                 context.log(Logger.error+"WEIRD: datetime_string=null for: "+k);
@@ -249,13 +247,13 @@ public class Undo_core implements Datetime_to_signature_source
             List<Old_and_new_Path> l = new ArrayList<>();
             for (int j = 0 ;j < number_of_oan; j++)
             {
-                String old_path_string = properties.get(generate_key_for_old_path(index,j));
+                String old_path_string = file_storage.get(generate_key_for_old_path(index,j));
                 if ( old_path_string == null)
                 {
                     context.log(Logger.error+"WEIRD: old_path_string=null with "+j);
                     continue;
                 }
-                String new_path_string = properties.get(generate_key_for_new_path(index,j));
+                String new_path_string = file_storage.get(generate_key_for_new_path(index,j));
                 if ( new_path_string == null)
                 {
                     //l.add(new Old_and_new_Path(Path.of(old_path_string),null,cmd,stt,false));
@@ -315,7 +313,7 @@ public class Undo_core implements Datetime_to_signature_source
                     remove_undo_item(undo_item,false);
                 }
 
-                properties.save_to_disk();
+                file_storage.save_to_disk();
                 context.log("removed old undo items: "+(System.currentTimeMillis()-start)+ " ms");
             }
         }
@@ -346,13 +344,13 @@ public class Undo_core implements Datetime_to_signature_source
         {
             String k = generate_key_for_how_many_oans(undo_item.index);
             String v = String.valueOf(undo_item.oans.size());
-            properties.set(k, v);
+            file_storage.set(k, v);
             if ( dbg) context.log("       "+k+"="+v);
         }
         {
             String k = generate_key_for_datetime(undo_item.index);
             String v = undo_item.time_stamp.toString();
-            properties.set(k, v);
+            file_storage.set(k, v);
             if ( dbg)  context.log("       "+k+"="+v);
         }
         int j = 0;
@@ -362,19 +360,19 @@ public class Undo_core implements Datetime_to_signature_source
             {
                 String key_for_old_path = generate_key_for_old_path(undo_item.index, j);
                 String string_for_old_path = oan.old_Path.toAbsolutePath().toString();
-                properties.set(key_for_old_path, string_for_old_path);
+                file_storage.set(key_for_old_path, string_for_old_path);
                 if ( dbg) context.log("       "+key_for_old_path+"="+string_for_old_path);
             }
             if ( oan.new_Path != null)
             {
                 String key_for_new_path = generate_key_for_new_path(undo_item.index, j);
                 String string_for_new_path = oan.new_Path.toAbsolutePath().toString();
-                properties.set(key_for_new_path, string_for_new_path);
+                file_storage.set(key_for_new_path, string_for_new_path);
                 if ( dbg) context.log("       "+key_for_new_path+"="+string_for_new_path);
             }
             j++;
         }
-        properties.save_to_disk();
+        file_storage.save_to_disk();
 
     }
 
@@ -386,12 +384,12 @@ public class Undo_core implements Datetime_to_signature_source
         UUID index = undo_item.index;
         {
             String key = generate_key_for_how_many_oans(index);
-            properties.remove(key);
+            file_storage.remove(key);
              if ( dbg) context.log("removed "+key+" from properties");
         }
         {
             String key = generate_key_for_datetime(index);
-            properties.remove(key);
+            file_storage.remove(key);
             if ( dbg) context.log("removed "+key+" from properties");
         }
         int j = 0;
@@ -399,17 +397,17 @@ public class Undo_core implements Datetime_to_signature_source
         {
             {
                 String key_for_old_path = generate_key_for_old_path(index, j);
-                properties.remove(key_for_old_path);
+                file_storage.remove(key_for_old_path);
                 if ( dbg) context.log("removed "+key_for_old_path+" from properties");
             }
             {
                 String key_for_new_path = generate_key_for_new_path(index, j);
-                properties.remove(key_for_new_path);
+                file_storage.remove(key_for_new_path);
                 if ( dbg) context.log("removed "+key_for_new_path+" from properties");
             }
             j++;
         }
-        if ( and_save) properties.save_to_disk();
+        if ( and_save) file_storage.save_to_disk();
     }
 
     //**********************************************************
@@ -426,20 +424,20 @@ public class Undo_core implements Datetime_to_signature_source
     public void remove(String k)
     //**********************************************************
     {
-        properties.remove(k);
+        file_storage.remove(k);
     }
 
     //**********************************************************
     public void save_to_disk()
     //**********************************************************
     {
-        properties.save_to_disk();
+        file_storage.save_to_disk();
     }
 
     //**********************************************************
     public long size()
     //**********************************************************
     {
-        return properties.get_all_keys().size();
+        return file_storage.get_all_keys().size();
     }
 }

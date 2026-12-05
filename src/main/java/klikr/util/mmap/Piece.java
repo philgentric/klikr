@@ -1,11 +1,11 @@
 package klikr.util.mmap;
 
 import javafx.scene.image.*;
-import klikr.browsers.browser_core.Image_and_properties;
-import klikr.browsers.browser_core.icons.image_properties_cache.Image_properties;
-import klikr.browsers.browser_core.icons.image_properties_cache.Rotation;
+import klikr.util.images.Image_and_properties;
+import klikr.util.images.Image_properties;
+import klikr.util.images.Rotation;
 import klikr.util.Kontext;
-import klikr.util.image.decoding.Fast_rotation_from_exif_metadata_extractor;
+import klikr.util.images.decoding.Fast_rotation_from_exif_metadata_extractor;
 import klikr.util.log.Logger;
 import org.jspecify.annotations.Nullable;
 

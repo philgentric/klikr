@@ -22,13 +22,12 @@ import javafx.stage.Stage;
 import klikr.util.Kontext;
 import klikr.util.execute.actor.Aborter;
 import klikr.path_lists.Path_list_provider;
-import klikr.images.Image_context;
+import klikr.image_window.Image_context;
 import klikr.look.Look_and_feel_manager;
-import klikr.util.image.Static_image_utilities;
-import klikr.util.image.rescaling.Image_rescaling_filter;
+import klikr.util.images.Static_image_utilities;
+import klikr.util.images.rescaling.Image_rescaling_filter;
 import klikr.util.ui.Jfx_batch_injector;
 import klikr.util.log.Logger;
-import klikr.util.log.Stack_trace_getter;
 
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -292,7 +291,7 @@ public class Multiple_image_window
         {
             image_indexer = Indexer.get_Image_indexer(path_list_provider,new Alphabetical_file_name_comparator(),aborter,logger);
         }*/
-        return Static_image_utilities.get_Image_context_with_alternate_rescaler(ic.path, width, height, Image_rescaling_filter.MagicKernelSharp2021, context);
+        return Image_context.get_Image_context_with_alternate_rescaler(ic.path, Image_rescaling_filter.MagicKernelSharp2021, width, height, context);
 
     }
 

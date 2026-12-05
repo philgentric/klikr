@@ -30,6 +30,8 @@ public class Feature_cache
             Feature.Enable_mmap_caching,
             Feature.Use_escape_to_close_windows,
             Feature.Show_graphicsmagick_install_warning,
+            Feature.Show_muPDFtools_install_warning,
+            Feature.Show_mediainfo_install_warning,
             Feature.Show_ffmpeg_install_warning);
 
     static {

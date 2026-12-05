@@ -5,14 +5,12 @@ package klikr.browsers.browser_core.in3D;
 
 import javafx.scene.image.Image;
 import javafx.scene.paint.PhongMaterial;
-import javafx.stage.Window;
-import klikr.browsers.browser_core.Image_and_properties;
-import klikr.look.Jar_utils;
+import klikr.util.images.Image_and_properties;
+import klikr.util.jar.Jar_utils;
 import klikr.util.Kontext;
-import klikr.util.execute.actor.Aborter;
 import klikr.util.execute.actor.Actor;
 import klikr.util.execute.actor.Message;
-import klikr.util.image.Full_image_from_disk;
+import klikr.util.images.Full_image_from_disk;
 import klikr.util.log.Logger;
 import klikr.util.log.Stack_trace_getter;
 

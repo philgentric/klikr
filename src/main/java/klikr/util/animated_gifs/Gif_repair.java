@@ -4,14 +4,13 @@
 package klikr.util.animated_gifs;
 
 import klikr.settings.String_constants;
-import klikr.util.External_application;
+import klikr.top.External_application;
 import klikr.util.Kontext;
 import klikr.util.execute.Execute_result;
 import klikr.settings.boolean_features.Booleans;
 import klikr.util.files_and_paths.Moving_files;
-import klikr.images.Image_context;
+import klikr.image_window.Image_context;
 import klikr.util.files_and_paths.Static_files_and_paths_utilities;
-import klikr.util.log.Stack_trace_getter;
 import klikr.util.execute.Execute_command;
 
 import java.io.File;

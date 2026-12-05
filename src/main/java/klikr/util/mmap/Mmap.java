@@ -1,7 +1,7 @@
 package klikr.util.mmap;
 
 import javafx.scene.image.Image;
-import klikr.browsers.browser_core.Image_and_properties;
+import klikr.util.images.Image_and_properties;
 import klikr.util.Kontext;
 import klikr.util.cache.Cache_folder;
 import klikr.util.cache.Size_;

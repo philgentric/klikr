@@ -5,7 +5,7 @@ package klikr.util.files_and_paths.disk_scanner;
 
 import klikr.util.Kontext;
 import klikr.util.execute.actor.Actor_engine;
-import klikr.browsers.browser_core.icons.Error_type;
+import klikr.util.icons.Error_type;
 import klikr.util.execute.actor.Executor;
 import klikr.util.files_and_paths.Static_files_and_paths_utilities;
 

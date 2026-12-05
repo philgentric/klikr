@@ -8,7 +8,7 @@
 package klikr.browsers.browser_core.virtual_landscape;
 
 import javafx.stage.Window;
-import klikr.browsers.browser_core.icons.image_properties_cache.Image_properties;
+import klikr.util.images.Image_properties;
 import klikr.path_lists.Path_list_provider;
 import klikr.settings.Sort_files_by;
 import klikr.util.Kontext;

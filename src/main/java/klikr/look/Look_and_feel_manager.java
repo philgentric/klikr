@@ -20,11 +20,12 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import javafx.stage.Stage;
 import klikr.look.styles.*;
+import klikr.util.jar.Jar_utils;
 import klikr.zexperimental.Launcher;
 import klikr.settings.String_constants;
 import klikr.util.Kontext;
 import klikr.util.Shared_services;
-import klikr.browsers.browser_core.Drag_and_drop;
+import klikr.util.Drag_and_drop;
 import klikr.settings.boolean_features.Feature_cache;
 import klikr.util.log.Logger;
 

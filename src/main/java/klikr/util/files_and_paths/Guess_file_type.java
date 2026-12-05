@@ -3,13 +3,13 @@
 
 package klikr.util.files_and_paths;
 
-import klikr.util.External_application;
+import klikr.top.External_application;
 import klikr.util.Kontext;
 import klikr.util.execute.Guess_OS;
 import klikr.util.execute.Operating_system;
 import klikr.fusk.Fusk_static_core;
 //import klik.path_lists.Path_list_provider_for_playlist;
-import klikr.util.image.decoding.Exif_metadata_extractor;
+import klikr.util.images.decoding.Exif_metadata_extractor;
 import klikr.settings.boolean_features.Booleans;
 import klikr.util.execute.Execute_command;
 import klikr.util.log.Logger;

@@ -5,7 +5,7 @@ package klikr.look.styles;
 
 import javafx.application.Application;
 import javafx.scene.paint.Color;
-import klikr.look.Jar_utils;
+import klikr.util.jar.Jar_utils;
 import klikr.look.Look_and_feel;
 import klikr.look.Look_and_feel_style;
 import klikr.util.log.Logger;

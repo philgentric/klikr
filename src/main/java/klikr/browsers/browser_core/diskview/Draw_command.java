@@ -14,7 +14,7 @@ import javafx.scene.text.Text;
 import klikr.Window_builder;
 import klikr.Window_type;
 import klikr.browsers.browser_core.virtual_landscape.Virtual_landscape;
-import klikr.images.Image_window;
+import klikr.image_window.Image_window;
 import klikr.path_lists.Path_list_provider_for_file_system;
 import klikr.util.Kontext;
 import klikr.util.files_and_paths.Guess_file_type;

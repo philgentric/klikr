@@ -8,7 +8,7 @@ import klikr.machine_learning.old_python_via_html_ML.ML_server_type;
 import klikr.settings.boolean_features.Feature;
 import klikr.settings.boolean_features.Feature_cache;
 import klikr.util.Kontext;
-import klikr.util.Simple_json_parser;
+import klikr.machine_learning.old_python_via_html_ML.Simple_json_parser;
 import klikr.util.execute.Execute_command;
 import klikr.util.execute.Execute_result;
 import klikr.util.execute.Guess_OS;

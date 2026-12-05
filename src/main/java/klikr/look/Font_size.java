@@ -5,7 +5,6 @@ package klikr.look;
 
 import javafx.scene.Node;
 import javafx.scene.control.MenuItem;
-import javafx.stage.Window;
 import klikr.settings.Non_booleans_properties;
 import klikr.util.Kontext;
 import klikr.util.log.Logger;

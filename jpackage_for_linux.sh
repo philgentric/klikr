@@ -37,21 +37,13 @@ if [[ "$PKG_TYPE" != "deb" && "$PKG_TYPE" != "rpm" ]]; then
 fi
 
 # -------------------------------------------------------
-# Resolve JAVA_HOME / JavaFX module path
+# Choose the JDK (SDKMAN current, or pick from the JDKs on this machine).
+# Sets JAVA_HOME, PATH and MODULE_PATH.
+# Override: KLIKR_JAVA_HOME=/path ./jpackage_for_linux.sh
 # -------------------------------------------------------
-if [[ -z "${JAVA_HOME:-}" ]]; then
-    echo "ERROR: JAVA_HOME is not set. Install a JavaFX-bundled JDK, e.g.:"
-    echo "       sdk install java 25.fx-zulu"
-    exit 1
-fi
-
-# With a .fx-zulu JDK, the javafx.* modules live in \$JAVA_HOME/jmods.
-# Override by exporting JAVAFX_LIB to an openjfx 'lib' dir if you use a
-# plain JDK + separate JavaFX SDK.
-MODULE_PATH="$JAVA_HOME/jmods"
-if [[ -n "${JAVAFX_LIB:-}" ]]; then
-    MODULE_PATH="$JAVA_HOME/jmods:$JAVAFX_LIB"
-fi
+cd "$(dirname "$0")"
+source ./select_jdk.sh
+select_jdk
 
 # -------------------------------------------------------
 # Build the fat JAR
@@ -74,11 +66,10 @@ jpackage \
   --main-jar klikr.jar \
   --main-class klikr.Klikr_application \
   --module-path "$MODULE_PATH" \
-  --add-modules javafx.base,javafx.graphics,javafx.controls,javafx.fxml,javafx.media,javafx.web \
+  --add-modules javafx.base,javafx.graphics,javafx.controls,javafx.fxml,javafx.media,javafx.web,java.base,java.compiler,java.desktop,java.instrument,java.management,java.naming,java.net.http,java.scripting,java.security.jgss,java.sql,jdk.httpserver,jdk.jfr,jdk.jsobject,jdk.unsupported,jdk.xml.dom \
   --icon src/main/resources/icons/klikr.png \
   --java-options "-Xmx8g --enable-native-access=ALL-UNNAMED" \
   --resource-dir src/main/resources/scripts \
-  --add-modules ALL-MODULE-PATH \
   --linux-package-name klikr \
   --linux-shortcut \
   --dest build/jpackage

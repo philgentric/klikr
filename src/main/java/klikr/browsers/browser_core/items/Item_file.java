@@ -3,7 +3,7 @@
 
 package klikr.browsers.browser_core.items;
 
-import klikr.browsers.browser_core.icons.Icon_factory_actor;
+import klikr.util.icons.Icon_factory_actor;
 import klikr.browsers.browser_core.virtual_landscape.Selection_handler;
 import klikr.settings.Non_booleans_properties;
 

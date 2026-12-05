@@ -4,10 +4,8 @@
 package klikr.look.my_i18n;
 
 import javafx.scene.image.Image;
-import javafx.stage.Window;
-import klikr.look.Jar_utils;
+import klikr.util.jar.Jar_utils;
 import klikr.util.Kontext;
-import klikr.util.log.Logger;
 
 import java.util.Locale;
 

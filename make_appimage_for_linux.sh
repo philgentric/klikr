@@ -43,20 +43,13 @@ APPDIR="${APPIMAGE_WORK}/${APP_NAME}.AppDir"   # the AppDir appimagetool consume
 OUTPUT_APPIMAGE="${BUILD_DIR}/${APP_NAME}-${APP_VERSION}-${ARCH}.AppImage"
 
 # -------------------------------------------------------
-# Resolve JAVA_HOME / JavaFX module path
+# Choose the JDK (SDKMAN current, or pick from the JDKs on this machine).
+# Sets JAVA_HOME, PATH and MODULE_PATH.
+# Override: KLIKR_JAVA_HOME=/path ./make_appimage_for_linux.sh
 # -------------------------------------------------------
-if [[ -z "${JAVA_HOME:-}" ]]; then
-    echo "ERROR: JAVA_HOME is not set. Install a JavaFX-bundled JDK, e.g.:"
-    echo "       sdk install java 25.fx-zulu"
-    exit 1
-fi
-
-# With a .fx-zulu JDK the javafx.* modules are inside \$JAVA_HOME/jmods.
-# Override JAVAFX_LIB if you use a plain JDK + separate JavaFX SDK.
-MODULE_PATH="$JAVA_HOME/jmods"
-if [[ -n "${JAVAFX_LIB:-}" ]]; then
-    MODULE_PATH="$JAVA_HOME/jmods:$JAVAFX_LIB"
-fi
+cd "$(dirname "$0")"
+source ./select_jdk.sh
+select_jdk
 
 # -------------------------------------------------------
 # Locate (or fetch) appimagetool
@@ -97,10 +90,9 @@ jpackage \
   --main-jar "${MAIN_JAR}" \
   --main-class "${MAIN_CLASS}" \
   --module-path "${MODULE_PATH}" \
-  --add-modules javafx.base,javafx.graphics,javafx.controls,javafx.fxml,javafx.media,javafx.web \
+  --add-modules javafx.base,javafx.graphics,javafx.controls,javafx.fxml,javafx.media,javafx.web,java.base,java.compiler,java.desktop,java.instrument,java.management,java.naming,java.net.http,java.scripting,java.security.jgss,java.sql,jdk.httpserver,jdk.jfr,jdk.jsobject,jdk.unsupported,jdk.xml.dom \
   --icon "${ICON_SRC}" \
   --java-options "-Xmx8g --enable-native-access=ALL-UNNAMED" \
-  --add-modules ALL-MODULE-PATH \
   --dest "${JPACKAGE_OUT}"
 
 # jpackage creates "${JPACKAGE_OUT}/${APP_NAME}" containing bin/, lib/

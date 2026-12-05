@@ -12,7 +12,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
-import klikr.look.Jar_utils;
+import klikr.util.jar.Jar_utils;
 import klikr.util.Kontext;
 import klikr.util.files_and_paths.Guess_file_type;
 import klikr.util.log.Logger;

@@ -6,8 +6,6 @@ package klikr.change.history;
 import klikr.settings.File_storage;
 import klikr.util.log.Logger;
 
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.time.LocalDateTime;
 import java.util.*;
 
@@ -19,7 +17,7 @@ public class Properties_for_history
 {
     private final static boolean dbg = false;
     private final Logger logger;
-    private final File_storage storage;
+    private final File_storage file_storage;
     private final int max;
 
     // back button management
@@ -33,7 +31,7 @@ public class Properties_for_history
     {
         this.logger = logger;
         this.max = max;
-        this.storage = storage;
+        this.file_storage = storage;
     }
 
 
@@ -60,7 +58,7 @@ public class Properties_for_history
         current = tag;
         LocalDateTime now = LocalDateTime.now();
         History_item new_item = new History_item(tag, now);
-        storage.set_and_save(tag, now.toString());
+        file_storage.set_and_save(tag, now.toString());
 
         List<History_item> all_history_items = get_all_history_items();
         all_history_items.add(new_item);
@@ -73,16 +71,16 @@ public class Properties_for_history
         {
             // remove the last one (oldest)
             History_item last = all_history_items.remove(all_history_items.size() - 1);
-            for (String k : storage.get_all_keys())
+            for (String k : file_storage.get_all_keys())
             {
                 if (k.endsWith(AGE)) continue;
                 if (k.equals(last.value))
                 {
-                    storage.remove(k);
+                    file_storage.remove(k);
                     break;
                 }
             }
-            storage.save_to_disk();
+            file_storage.save_to_disk();
         }
     }
     //**********************************************************
@@ -90,10 +88,10 @@ public class Properties_for_history
     //**********************************************************
     {
         List<History_item> returned = new ArrayList<>();
-        for (String k : storage.get_all_keys())
+        for (String k : file_storage.get_all_keys())
         {
             if (k.endsWith(AGE)) continue;
-            String age_s = storage.get(k);
+            String age_s = file_storage.get(k);
             if ( age_s == null)
             {
                 logger.log("WEIRD cannot get age from key?"+k);
@@ -117,7 +115,7 @@ public class Properties_for_history
     //**********************************************************
     {
         logger.log("clearing history");
-        storage.clear();
+        file_storage.clear();
     }
 
     //**********************************************************

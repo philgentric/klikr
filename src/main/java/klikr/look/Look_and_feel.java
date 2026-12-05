@@ -21,21 +21,14 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 import javafx.scene.text.TextAlignment;
-import javafx.stage.Window;
 import klikr.settings.Non_booleans_properties;
-import klikr.util.Kontext;
-import klikr.util.execute.Application_jar;
-import klikr.util.files_and_paths.Static_files_and_paths_utilities;
+import klikr.util.jar.Application_jar;
+import klikr.util.jar.Jar_utils;
 import klikr.util.log.Logger;
-import klikr.util.log.Stack_trace_getter;
 
 import java.io.IOException;
 import java.io.InputStream;
-import java.net.MalformedURLException;
 import java.net.URL;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.attribute.PosixFilePermissions;
 
 //**********************************************************
 public abstract class Look_and_feel

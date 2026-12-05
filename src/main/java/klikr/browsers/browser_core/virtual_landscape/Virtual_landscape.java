@@ -38,34 +38,35 @@ import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import javafx.stage.Window;
-
 import javafx.util.Duration;
+
 import klikr.Klikr_application;
 import klikr.Window_builder;
 import klikr.Window_type;
 import klikr.audio.player.The_audio_player;
 import klikr.backup.Backup_service;
 import klikr.browsers.browser_core.*;
-import klikr.browsers.browser_core.icons.image_properties_cache.Rotation;
+import klikr.browsers.browser_core.items.*;
 import klikr.change.bookmarks.Bookmarks;
 import klikr.change.history.History_engine;
 import klikr.change.undo.Undo_for_moves;
 import klikr.machine_learning.image_similarity.Onnx_Feature_vector_source_for_image_similarity;
-import klikr.machine_learning.image_similarity.Server_Feature_vector_source_for_image_similarity;
 import klikr.path_lists.Files_and_folders;
 import klikr.path_lists.Path_list_provider_for_playlist;
+import klikr.path_lists.Path_list_provider_for_file_system;
+import klikr.util.Drag_and_drop;
+import klikr.util.images.Image_and_properties;
+import klikr.util.images.Rotation;
 import klikr.util.Kontext;
 import klikr.util.P2S;
 import klikr.util.cache.*;
 import klikr.util.execute.actor.Aborter;
 import klikr.util.execute.actor.Actor_engine;
 import klikr.util.execute.actor.Job_termination_reporter;
-import klikr.path_lists.Path_list_provider_for_file_system;
-import klikr.browsers.browser_core.comparators.*;
-import klikr.browsers.browser_core.icons.Error_type;
-import klikr.browsers.browser_core.icons.Icon_factory_actor;
-import klikr.browsers.browser_core.icons.image_properties_cache.Image_properties;
-import klikr.browsers.browser_core.items.*;
+import klikr.util.comparators.*;
+import klikr.util.icons.Error_type;
+import klikr.util.icons.Icon_factory_actor;
+import klikr.util.images.Image_properties;
 import klikr.util.execute.actor.Or_aborter;
 import klikr.util.execute.ram_and_threads_meter.RAM_and_threads_meters_stage;
 import klikr.change.Change_receiver;
@@ -82,8 +83,8 @@ import klikr.path_lists.Path_list_provider;
 import klikr.settings.*;
 import klikr.settings.boolean_features.*;
 import klikr.util.files_and_paths.*;
-import klikr.util.image.Full_image_from_disk;
-import klikr.util.image.decoding.Fast_image_property_from_exif_metadata_extractor;
+import klikr.util.images.Full_image_from_disk;
+import klikr.util.images.decoding.Fast_image_property_from_exif_metadata_extractor;
 import klikr.util.info_stage.Shortcuts;
 import klikr.util.log.Logger;
 import klikr.util.log.Stack_trace_getter;
@@ -2667,7 +2668,7 @@ BOOKMARK
                 event -> show_how_many_files_deep_in_each_folder(), context_menu, context);
         Menu_items.add_menu_item_for_context_menu("Show_Each_Folder_Total_Size",true, null, event -> show_total_size_deep_in_each_folder(),
                 context_menu, context);
-        Menu_items.add_menu_item_for_context_menu("About_klikr",true,null, event -> About_klikr_stage.show(context),context_menu,
+        Menu_items.add_menu_item_for_context_menu("About_Klikr",true,null, event -> About_klikr_stage.show(context),context_menu,
                 context);
         EventHandler<ActionEvent> xx = event -> {redraw_fx(true,"refresh",true); refresh.getDisplayText();};
 

@@ -1,0 +1,118 @@
+// Copyright (c) 2025 Philippe Gentric
+// SPDX-License-Identifier: MIT
+
+package klikr.util.images.decoding;
+
+import com.drew.imaging.ImageMetadataReader;
+import com.drew.imaging.ImageProcessingException;
+import com.drew.metadata.Directory;
+import com.drew.metadata.Metadata;
+import com.drew.metadata.Tag;
+import klikr.util.Kontext;
+import klikr.settings.boolean_features.Feature;
+import klikr.settings.boolean_features.Feature_cache;
+import klikr.util.Check_remaining_RAM;
+import klikr.util.images.Full_image_from_disk;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.attribute.BasicFileAttributes;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+
+//**********************************************************
+public class Fast_date_from_exif_metadata_extractor
+//**********************************************************
+{
+    public static final boolean dbg = false;
+
+    //**********************************************************
+    public static LocalDateTime get_date(Path path, Kontext context)
+    //**********************************************************
+    {
+        if (Check_remaining_RAM.RAM_running_low("Date extraction",context)) {
+            context.log("get_date NOT DONE because running low on memory ! ");
+            return LocalDateTime.now();
+        }
+
+        InputStream is = Full_image_from_disk.get_image_InputStream(path, Feature_cache.get(Feature.Fusk_is_on), true, context);
+        if ( is == null)
+        {
+            return LocalDateTime.now();
+        }
+
+        try
+        {
+            Metadata metadata = ImageMetadataReader.readMetadata(is);
+            for (Directory directory : metadata.getDirectories())
+            {
+                for (Tag tag : directory.getTags())
+                {
+                    if (tag.toString().contains("Date/Time"))
+                    {
+                        String s = tag.toString().substring(tag.toString().indexOf("-")+1);
+                        s = s.trim();
+                        try {
+                            LocalDateTime x = LocalDateTime.parse(s);
+                            context.log(path+" date is :"+x.toString());
+                            return x;
+                        }
+                        catch (DateTimeParseException e)
+                        {
+                            context.log("WARNING cannot parse this date string? ->"+s+"<-");
+
+                            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy:MM:dd hh:mm:ss");
+                            LocalDateTime dateTime = LocalDateTime.parse(s, formatter);
+                            return dateTime;
+                        }
+                    }
+                }
+            }
+            is.close();
+        }
+        catch (ImageProcessingException e)
+        {
+            if ( dbg) context.log_with_stack_trace_from_throwable("extract_exif_metadata() Managed exception (3)->"+e+"<- for:"+ path.toAbsolutePath(),e);
+            if ( e.toString().contains("File format could not be determined"))
+            {
+                return LocalDateTime.now();
+            }
+        }
+        catch (IOException e)
+        {
+            if ( dbg) context.log_with_stack_trace_from_throwable("extract_exif_metadata() Managed exception (4)->"+e+"<- for:"+ path.toAbsolutePath(),e);
+            return LocalDateTime.now();
+        }
+        catch (Exception e)
+        {
+            if ( dbg) context.log_with_stack_trace_from_throwable("extract_exif_metadata() Managed exception (5)->"+e+"<- for:"+ path.toAbsolutePath(),e);
+            return LocalDateTime.now();
+        }
+
+        BasicFileAttributes attr;
+        try
+        {
+            attr = Files.readAttributes(path, BasicFileAttributes.class);
+            String s = attr.creationTime().toString();
+            try {
+                LocalDateTime x = LocalDateTime.parse(s);
+            }
+            catch(DateTimeParseException e)
+            {
+                context.log("WARNING cannot parse this date string? ->"+s+"<-");
+            }
+        }
+        catch (IOException e)
+        {
+            if ( dbg)
+            {
+                context.log_with_stack_trace_from_throwable("extract_exif_metadata() Managed exception (1)->"+e+"<- for:"+ path.toAbsolutePath(),e);
+            }
+        }
+        return LocalDateTime.now();
+    }
+
+}

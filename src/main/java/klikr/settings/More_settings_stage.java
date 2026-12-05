@@ -18,7 +18,7 @@ import klikr.look.Look_and_feel_manager;
 import klikr.look.my_i18n.My_I18n;
 import klikr.settings.boolean_features.Feature;
 import klikr.settings.boolean_features.Feature_cache;
-import klikr.util.Installers;
+import klikr.top.Installers;
 import klikr.util.cache.Cache_folder;
 import klikr.util.cache.RAM_caches;
 import klikr.util.execute.Debug_console;
@@ -83,6 +83,7 @@ public class More_settings_stage
             //Feature.Fusk_is_on, // this is available in the UI, once enabled
             Feature.Show_ffmpeg_install_warning,
             Feature.Show_graphicsmagick_install_warning,
+            Feature.Show_muPDFtools_install_warning,
             //Feature.Show_can_use_ESC_to_close_windows,
     };
 

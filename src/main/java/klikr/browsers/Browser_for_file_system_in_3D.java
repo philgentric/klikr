@@ -37,11 +37,10 @@ import klikr.settings.boolean_features.Feature_cache;
 import klikr.util.Kontext;
 import klikr.util.execute.actor.Aborter;
 import klikr.path_lists.Path_list_provider_for_file_system;
-import klikr.images.Image_window;
+import klikr.image_window.Image_window;
 import klikr.look.Look_and_feel_manager;
 import klikr.util.execute.actor.Actor_engine;
 import klikr.util.log.Logger;
-import klikr.util.log.Stack_trace_getter;
 import klikr.util.ui.progress.Hourglass;
 import klikr.util.ui.progress.Progress_window;
 

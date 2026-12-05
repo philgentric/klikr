@@ -3,7 +3,7 @@
 
 package klikr.machine_learning.deduplication;
 
-import klikr.browsers.browser_core.icons.image_properties_cache.Image_properties;
+import klikr.util.images.Image_properties;
 import klikr.util.Kontext;
 import klikr.util.cache.Klikr_cache;
 import klikr.path_lists.Path_list_provider_for_file_system;

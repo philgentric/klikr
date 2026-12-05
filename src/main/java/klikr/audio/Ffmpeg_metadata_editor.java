@@ -6,7 +6,7 @@ package klikr.audio;
 import javafx.application.Platform;
 import javafx.scene.control.TextInputDialog;
 import klikr.settings.String_constants;
-import klikr.util.External_application;
+import klikr.top.External_application;
 import klikr.settings.boolean_features.Booleans;
 import klikr.util.Kontext;
 import klikr.util.execute.Execute_result;

@@ -8,7 +8,6 @@ import klikr.settings.File_storage;
 import klikr.settings.File_storage_using_Properties;
 import klikr.settings.boolean_features.Feature_cache;
 import klikr.util.execute.actor.Aborter;
-import klikr.settings.boolean_features.Booleans;
 import klikr.settings.boolean_features.Feature;
 import klikr.util.log.File_logger;
 import klikr.util.log.Logger;

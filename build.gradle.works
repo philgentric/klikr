@@ -190,7 +190,7 @@ tasks.register('simple_audio', JavaExec) {
 
 tasks.register('image_playlist_app', JavaExec) {
     dependsOn 'classes'
-    mainClass = 'klikr.images.Image_playlist_app'
+    mainClass = 'klikr.image_window.Image_playlist_app'
     classpath = sourceSets.main.runtimeClasspath
     group = 'applications'
     return

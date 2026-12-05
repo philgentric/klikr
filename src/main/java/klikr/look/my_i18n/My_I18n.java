@@ -7,7 +7,7 @@ import klikr.settings.Non_booleans_properties;
 import klikr.settings.String_constants;
 import klikr.settings.boolean_features.Feature_cache;
 import klikr.util.Kontext;
-import klikr.util.execute.Application_jar;
+import klikr.util.jar.Application_jar;
 import klikr.util.log.Logger;
 
 import java.io.IOException;

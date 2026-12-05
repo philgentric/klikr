@@ -1,9 +1,9 @@
 package klikr.util.cache;
 
-import klikr.browsers.browser_core.comparators.Similarity_comparator;
-import klikr.browsers.browser_core.icons.image_properties_cache.Image_properties;
+import klikr.util.comparators.Similarity_comparator;
+import klikr.util.images.Image_properties;
 import klikr.browsers.browser_core.virtual_landscape.Scroll_position_cache;
-import klikr.images.caching.Image_cache_interface;
+import klikr.image_window.caching.Image_cache_interface;
 import klikr.machine_learning.feature_vector.Feature_vector_cache;
 import klikr.machine_learning.similarity.Similarity_cache;
 import klikr.util.Kontext;

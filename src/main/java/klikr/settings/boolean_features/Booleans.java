@@ -61,26 +61,24 @@ public class Booleans
     public static void manage_show_ffmpeg_install_warning(Kontext context)
     //**********************************************************
     {
-        if ( Feature_cache.get(Feature.Show_ffmpeg_install_warning))
+        if ( !Feature_cache.get(Feature.Show_ffmpeg_install_warning)) return;
+        if ( show_ffmpeg_install_warning_done)
         {
-            if ( show_ffmpeg_install_warning_done)
-            {
-                context.log("ffmpeg warning already shown to the user, in this session");
-                return;
-            }
-            show_ffmpeg_install_warning_done = true;
-            String msg = "Klikr uses ffmpeg to support several features, " +
-                    "\nlike making an animated gif icon for movies."+
-                    "\nffmpeg is easy and free to install (https://ffmpeg.org/)"+
-                    "\nOn Mac, type 'brew install ffmpeg' in a shell";
-
-            Platform.runLater(()->{
-                if ( Popups.info_popup(msg, GOT_IT_DONT_SHOW_ME_THIS_AGAIN,context))
-                {
-                    Feature_cache.update_cached_boolean(Feature.Show_ffmpeg_install_warning, false,context);
-                }
-            });
+            context.log("ffmpeg warning already shown to the user, in this session");
+            return;
         }
+        show_ffmpeg_install_warning_done = true;
+        String msg = "Klikr uses ffmpeg to support several features, " +
+                "\nlike making an animated gif icon for movies."+
+                "\nffmpeg is easy and free to install (https://ffmpeg.org/)"+
+                "\nOn Mac, type 'brew install ffmpeg' in a shell";
+
+        Platform.runLater(()->{
+            if ( Popups.info_popup(msg, GOT_IT_DONT_SHOW_ME_THIS_AGAIN,context))
+            {
+                Feature_cache.update_cached_boolean(Feature.Show_ffmpeg_install_warning, false,context);
+            }
+        });
     }
 
     private static boolean show_graphicsmagick_install_warning_done = false;
@@ -88,52 +86,73 @@ public class Booleans
     public static void manage_show_graphicsmagick_install_warning(Kontext context)
     //**********************************************************
     {
-        if ( Feature_cache.get(Feature.Show_graphicsmagick_install_warning))
-        {
-            if ( show_graphicsmagick_install_warning_done) return;
-            show_graphicsmagick_install_warning_done = true;
-            Runnable r = new Runnable() {
-                @Override
-                public void run() {
-                    String msg = "Klikr uses the gm convert utility of graphicsmagick (gm) to support some features. " +
-                            "\nIt is easy and free to install (http://www.graphicsmagick.org/)" +
-                            "\nOn Mac, type: 'brew install graphicsmagick' in a shell";
-                    if ( Popups.info_popup(msg,GOT_IT_DONT_SHOW_ME_THIS_AGAIN,context))
-                    {
-                        Feature_cache.update_cached_boolean(Feature.Show_graphicsmagick_install_warning, false,context);
-                    }
+        if ( !Feature_cache.get(Feature.Show_graphicsmagick_install_warning)) return;
 
+        if ( show_graphicsmagick_install_warning_done) return;
+        show_graphicsmagick_install_warning_done = true;
+        Runnable r = new Runnable() {
+            @Override
+            public void run() {
+                String msg = "Klikr uses the gm convert utility of graphicsmagick (gm) to support some features. " +
+                        "\nIt is easy and free to install (http://www.graphicsmagick.org/)" +
+                        "\nOn Mac, type: 'brew install graphicsmagick' in a shell";
+                if ( Popups.info_popup(msg,GOT_IT_DONT_SHOW_ME_THIS_AGAIN,context))
+                {
+                    Feature_cache.update_cached_boolean(Feature.Show_graphicsmagick_install_warning, false,context);
                 }
-            };
-            Platform.runLater(r);
 
-        }
+            }
+        };
+        Platform.runLater(r);
     }
+
+    private static boolean show_muPDFtools_install_warning_done = false;
+    //**********************************************************
+    public static void manage_show_muPDFtools_install_warning(Kontext context)
+    //**********************************************************
+    {
+        if ( !Feature_cache.get(Feature.Show_muPDFtools_install_warning)) return;
+        if ( show_muPDFtools_install_warning_done) return;
+        show_muPDFtools_install_warning_done = true;
+        Runnable r = new Runnable() {
+            @Override
+            public void run() {
+                String msg = "Klikr uses the muPDF-tools utility to support some features. " +
+                        "\nIt is easy and free to install (http://www.mupdf.com/)" +
+                        "\nOn Mac, type: 'brew install mupdf-tools' in a shell";
+                if ( Popups.info_popup(msg,GOT_IT_DONT_SHOW_ME_THIS_AGAIN,context))
+                {
+                    Feature_cache.update_cached_boolean(Feature.Show_muPDFtools_install_warning, false,context);
+                }
+
+            }
+        };
+        Platform.runLater(r);
+    }
+
 
     private static boolean show_fpcalc_install_warning_done = false;
     //**********************************************************
     public static void manage_show_fpcalc_install_warning(Kontext context)
     //**********************************************************
     {
-        if ( Feature_cache.get(Feature.Show_fpcalc_install_warning))
-        {
-            if ( show_fpcalc_install_warning_done) return;
-            show_fpcalc_install_warning_done = true;
-            Runnable r = new Runnable() {
-                @Override
-                public void run() {
-                    String msg = "Klikr uses the fpcalc utility of chromaprint for song similarity estimation. " +
-                            "\nIt is easy and free to install (https://acoustid.org/chromaprint)" +
-                            "\nOn Mac: use the launcher or type 'brew install chromaprint' in a shell";
-                    if ( Popups.info_popup(msg,GOT_IT_DONT_SHOW_ME_THIS_AGAIN,context))
-                    {
-                        Feature_cache.update_cached_boolean(Feature.Show_fpcalc_install_warning, false,context);
-                    }
-
+        if ( !Feature_cache.get(Feature.Show_fpcalc_install_warning)) return;
+        if ( show_fpcalc_install_warning_done) return;
+        show_fpcalc_install_warning_done = true;
+        Runnable r = new Runnable() {
+            @Override
+            public void run() {
+                String msg = "Klikr uses the fpcalc utility of chromaprint for song similarity estimation. " +
+                        "\nIt is easy and free to install (https://acoustid.org/chromaprint)" +
+                        "\nOn Mac: use the launcher or type 'brew install chromaprint' in a shell";
+                if ( Popups.info_popup(msg,GOT_IT_DONT_SHOW_ME_THIS_AGAIN,context))
+                {
+                    Feature_cache.update_cached_boolean(Feature.Show_fpcalc_install_warning, false,context);
                 }
-            };
-            Platform.runLater(r);
-        }
+
+            }
+        };
+        Platform.runLater(r);
     }
 
     private static boolean show_imagemagick_install_warning_done = false;
@@ -141,26 +160,23 @@ public class Booleans
     public static void manage_show_imagemagick_install_warning(Kontext context)
     //**********************************************************
     {
-        if ( Feature_cache.get(Feature.Show_imagemagick_install_warning))
-        {
-            if ( show_imagemagick_install_warning_done) return;
-            show_imagemagick_install_warning_done = true;
-            Runnable r = new Runnable() {
-                @Override
-                public void run() {
-                    String msg = "Klikr uses the convert utility of imagemagick ('magick'') to support some features. " +
-                            "\nIt is easy and free to install (http://www.imagemagick.org/)" +
-                            "\nOn Mac: use the launcher or type 'brew install imagemagick' in a shell";
-                    if ( Popups.info_popup(msg,GOT_IT_DONT_SHOW_ME_THIS_AGAIN,context))
-                    {
-                        Feature_cache.update_cached_boolean(Feature.Show_imagemagick_install_warning, false,context);
-                    }
-
+        if ( !Feature_cache.get(Feature.Show_imagemagick_install_warning))return;
+        if ( show_imagemagick_install_warning_done) return;
+        show_imagemagick_install_warning_done = true;
+        Runnable r = new Runnable() {
+            @Override
+            public void run() {
+                String msg = "Klikr uses the convert utility of imagemagick ('magick'') to support some features. " +
+                        "\nIt is easy and free to install (http://www.imagemagick.org/)" +
+                        "\nOn Mac: use the launcher or type 'brew install imagemagick' in a shell";
+                if ( Popups.info_popup(msg,GOT_IT_DONT_SHOW_ME_THIS_AGAIN,context))
+                {
+                    Feature_cache.update_cached_boolean(Feature.Show_imagemagick_install_warning, false,context);
                 }
-            };
-            Platform.runLater(r);
 
-        }
+            }
+        };
+        Platform.runLater(r);
     }
 
     private static boolean show_mediainfo_install_warning_done = false;
@@ -168,26 +184,23 @@ public class Booleans
     public static void manage_show_mediainfo_install_warning(Kontext context)
     //**********************************************************
     {
-        if ( Feature_cache.get(Feature.Show_mediainfo_install_warning))
-        {
-            if ( show_mediainfo_install_warning_done) return;
-            show_mediainfo_install_warning_done = true;
-            Runnable r = new Runnable() {
-                @Override
-                public void run() {
-                    String msg = "Klikr uses the convert utility of imagemagick ('magick'') to support some features. " +
-                            "\nIt is easy and free to install (http://www.imagemagick.org/)" +
-                            "\nOn Mac: use the launcher or type 'brew install imagemagick' in a shell";
-                    if ( Popups.info_popup(msg,GOT_IT_DONT_SHOW_ME_THIS_AGAIN,context))
-                    {
-                        Feature_cache.update_cached_boolean(Feature.Show_mediainfo_install_warning, false,context);
-                    }
-
+        if ( !Feature_cache.get(Feature.Show_mediainfo_install_warning)) return;
+        if ( show_mediainfo_install_warning_done) return;
+        show_mediainfo_install_warning_done = true;
+        Runnable r = new Runnable() {
+            @Override
+            public void run() {
+                String msg = "Klikr uses the convert utility of imagemagick ('magick'') to support some features. " +
+                        "\nIt is easy and free to install (http://www.imagemagick.org/)" +
+                        "\nOn Mac: use the launcher or type 'brew install imagemagick' in a shell";
+                if ( Popups.info_popup(msg,GOT_IT_DONT_SHOW_ME_THIS_AGAIN,context))
+                {
+                    Feature_cache.update_cached_boolean(Feature.Show_mediainfo_install_warning, false,context);
                 }
-            };
-            Platform.runLater(r);
 
-        }
+            }
+        };
+        Platform.runLater(r);
     }
 
     private static boolean show_ytdlp_install_warning_done = false;
@@ -195,26 +208,23 @@ public class Booleans
     public static void manage_show_ytdlp_install_warning(Kontext context)
     //**********************************************************
     {
-        if ( Feature_cache.get(Feature.Show_ytdlp_install_warning))
-        {
-            if ( show_ytdlp_install_warning_done) return;
-            show_ytdlp_install_warning_done = true;
-            Runnable r = new Runnable() {
-                @Override
-                public void run() {
-                    String msg = "Klikr uses yt-dlp to support some features. " +
-                            "\nIt is easy and free to install (https://github.com/yt-dlp/yt-dlp)" +
-                            "\nOn Mac: use the launcher or type 'brew install yt-dlp' in a shell";
-                    if ( Popups.info_popup(msg,GOT_IT_DONT_SHOW_ME_THIS_AGAIN,context))
-                    {
-                        Feature_cache.update_cached_boolean(Feature.Show_ytdlp_install_warning, false,context);
-                    }
-
+        if ( !Feature_cache.get(Feature.Show_ytdlp_install_warning)) return;
+        if ( show_ytdlp_install_warning_done) return;
+        show_ytdlp_install_warning_done = true;
+        Runnable r = new Runnable() {
+            @Override
+            public void run() {
+                String msg = "Klikr uses yt-dlp to support some features. " +
+                        "\nIt is easy and free to install (https://github.com/yt-dlp/yt-dlp)" +
+                        "\nOn Mac: use the launcher or type 'brew install yt-dlp' in a shell";
+                if ( Popups.info_popup(msg,GOT_IT_DONT_SHOW_ME_THIS_AGAIN,context))
+                {
+                    Feature_cache.update_cached_boolean(Feature.Show_ytdlp_install_warning, false,context);
                 }
-            };
-            Platform.runLater(r);
 
-        }
+            }
+        };
+        Platform.runLater(r);
     }
 
 

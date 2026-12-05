@@ -1,5 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+
+# Choose the JDK (SDKMAN current, or pick from the JDKs on this machine).
+# Sets JAVA_HOME, PATH and MODULE_PATH. Override: KLIKR_JAVA_HOME=/path ./jpackage_for_macos.sh
+source ./select_jdk.sh
+select_jdk
+
 gradle shadowJar
 
+rm -rf myicon.iconset
 mkdir myicon.iconset
 sips -z 16 16   src/main/resources/icons/klikr.png --out myicon.iconset/icon_16x16.png
 sips -z 32 32   src/main/resources/icons/klikr.png --out myicon.iconset/icon_32x32.png
@@ -18,9 +28,8 @@ jpackage \
   --input build/libs \
   --main-jar klikr.jar \
   --main-class klikr.Klikr_application \
-  --module-path "$JAVA_HOME/jmods:/opt/homebrew/Cellar/openjfx/25/lib" \
-  --add-modules javafx.base,javafx.graphics,javafx.controls,javafx.fxml,javafx.media,javafx.web \
+  --module-path "$MODULE_PATH" \
+  --add-modules javafx.base,javafx.graphics,javafx.controls,javafx.fxml,javafx.media,javafx.web,java.base,java.compiler,java.desktop,java.instrument,java.management,java.naming,java.net.http,java.scripting,java.security.jgss,java.sql,jdk.httpserver,jdk.jfr,jdk.jsobject,jdk.unsupported,jdk.xml.dom \
   --icon myicon.icns \
   --java-options "-Xmx8g --enable-native-access=ALL-UNNAMED" \
-  --resource-dir src/main/resources/scripts \
-  --add-modules ALL-MODULE-PATH
+  --resource-dir src/main/resources/scripts

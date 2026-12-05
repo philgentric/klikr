@@ -13,7 +13,7 @@ public class Properties_with_base
 //**********************************************************
 {
     private final String key_base; // base name in properties file
-    private final File_storage ip;
+    private final File_storage file_storage;
     private final int max;
     private final Logger logger;
 
@@ -24,7 +24,7 @@ public class Properties_with_base
         this.logger = logger;
         this.max = max;
         this.key_base = key_base;
-        this.ip = ip;
+        this.file_storage = ip;
     }
 
     //**********************************************************
@@ -34,7 +34,7 @@ public class Properties_with_base
         List<String> returned = new ArrayList<>();
         for (int i = 0; i < max; i++)
         {
-            String path = ip.get(key_base + i);
+            String path = file_storage.get(key_base + i);
             //logger.log((key_base + i)+"->"+path+"<-");
             if (path != null) returned.add(path);
         }
@@ -50,18 +50,18 @@ public class Properties_with_base
         logger.log("ADDING... key_base->"+key_base+"<- value->"+s+"<-");
         for (int i = 0; i < max; i++)
         {
-            String path = ip.get(key_base + i);
+            String path = file_storage.get(key_base + i);
             if ( path == null)
             {
                 // free slot
                 logger.log(" ...found free slot: ->"+i+"<-");
-                ip.set_and_save(key_base+i, s);
+                file_storage.set_and_save(key_base+i, s);
                 return;
             }
         }
         // no more free slots, let us remove the last one
         logger.log(" no free slot for: ->"+s+"<-");
-        ip.set_and_save(key_base+(max-1), s);
+        file_storage.set_and_save(key_base+(max-1), s);
     }
 
 
@@ -71,7 +71,7 @@ public class Properties_with_base
     {
         logger.log("bookmark is_already_there?: ->"+candidate+"<-");
 
-        for (String k : ip.get_all_keys())
+        for (String k : file_storage.get_all_keys())
         {
             if (!k.startsWith(key_base))
             {
@@ -79,7 +79,7 @@ public class Properties_with_base
                 continue;
             }
             logger.log("k is a "+key_base+"->"+k+"<-");
-            String v = ip.get(k);
+            String v = file_storage.get(k);
             if (v == null) continue;
             logger.log("k is a "+key_base+"->"+k+"<-"+v);
 
@@ -93,6 +93,6 @@ public class Properties_with_base
     //**********************************************************
     {
         logger.log("bookmark clearing: ->"+key_base+"<-");
-        ip.clear();
+        file_storage.clear();
     }
 }

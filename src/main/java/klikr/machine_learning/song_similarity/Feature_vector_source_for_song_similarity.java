@@ -3,10 +3,9 @@
 
 package klikr.machine_learning.song_similarity;
 
-import javafx.stage.Window;
 import klikr.machine_learning.feature_vector.Feature_vector_double;
 import klikr.settings.String_constants;
-import klikr.util.External_application;
+import klikr.top.External_application;
 import klikr.settings.boolean_features.Booleans;
 import klikr.util.Kontext;
 import klikr.util.execute.Execute_result;
@@ -15,7 +14,6 @@ import klikr.machine_learning.feature_vector.Feature_vector_source;
 import klikr.util.execute.Execute_command;
 import klikr.util.files_and_paths.Extensions;
 import klikr.util.files_and_paths.Static_files_and_paths_utilities;
-import klikr.util.log.Logger;
 
 import java.io.File;
 import java.nio.file.Path;

@@ -4,10 +4,10 @@
 package klikr.browsers.browser_core;
 
 import javafx.scene.image.Image;
-import klikr.look.Jar_utils;
+import klikr.util.jar.Jar_utils;
 import klikr.look.Look_and_feel_manager;
 import klikr.settings.String_constants;
-import klikr.util.Installers;
+import klikr.top.Installers;
 import klikr.util.Kontext;
 import klikr.util.info_stage.Info_stage;
 import klikr.util.info_stage.Line_for_info_stage;
@@ -27,7 +27,7 @@ public class About_klikr_stage
     {
         List<Line_for_info_stage> l = new ArrayList<>();
 
-        l.add(new Line_for_info_stage(true,"Klikr"));
+        l.add(new Line_for_info_stage(true,"About_Klikr"));
 
          String version = Installers.get_version_from_build_properties(context);
 

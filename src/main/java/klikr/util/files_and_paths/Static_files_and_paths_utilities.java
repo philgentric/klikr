@@ -14,7 +14,7 @@ import klikr.settings.String_constants;
 import klikr.util.Kontext;
 import klikr.util.execute.actor.Aborter;
 import klikr.util.execute.actor.Actor_engine;
-import klikr.browsers.browser_core.icons.Error_type;
+import klikr.util.icons.Error_type;
 import klikr.look.my_i18n.My_I18n;
 import klikr.util.cache.Cache_folder;
 import klikr.settings.boolean_features.Feature;
