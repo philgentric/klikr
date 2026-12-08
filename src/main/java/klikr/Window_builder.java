@@ -67,7 +67,7 @@ public class Window_builder
 
         record_last_access(path_list_provider, context);
 
-        context.log("AAAAAAAAAA path_list_provider is "+path_list_provider.get_key());
+        //context.log("additional_no_past path_list_provider is "+path_list_provider.get_key());
 
         Window_builder window_builder = new Window_builder(
                 application,

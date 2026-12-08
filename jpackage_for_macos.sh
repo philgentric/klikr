@@ -18,6 +18,13 @@ sips -z 256 256 src/main/resources/icons/klikr.png --out myicon.iconset/icon_256
 sips -z 512 512 src/main/resources/icons/klikr.png --out myicon.iconset/icon_512x512.png
 iconutil -c icns myicon.iconset -o myicon.icns
 
+# Create resource directory for scripts
+mkdir -p build/app-resources/scripts
+
+# Copy the mutool wrapper script to resources
+cp src/main/resources/scripts/mupdf-wrapper.sh build/app-resources/scripts/
+chmod +x build/app-resources/scripts/mupdf-wrapper.sh
+
 jpackage \
   --type dmg \
   --mac-entitlements mac-entitlements.plist \
@@ -32,4 +39,4 @@ jpackage \
   --add-modules javafx.base,javafx.graphics,javafx.controls,javafx.fxml,javafx.media,javafx.web,java.base,java.compiler,java.desktop,java.instrument,java.management,java.naming,java.net.http,java.scripting,java.security.jgss,java.sql,jdk.httpserver,jdk.jfr,jdk.jsobject,jdk.unsupported,jdk.xml.dom \
   --icon myicon.icns \
   --java-options "-Xmx8g --enable-native-access=ALL-UNNAMED" \
-  --resource-dir src/main/resources/scripts
+  --resource-dir build/app-resources

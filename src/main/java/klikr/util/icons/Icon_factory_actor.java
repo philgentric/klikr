@@ -79,7 +79,7 @@ public class Icon_factory_actor implements Actor
     private static final boolean make_icon_dbg = false;
 
     private static final boolean verbose_dbg = false;
-    private static final boolean pdf_dbg = false;
+    private static final boolean pdf_dbg = true;
     private static final boolean aborting_dbg = false;
 
     private static final boolean use_icons_in_flight = true;
@@ -567,7 +567,7 @@ TODO:
                 {
                     // mutool draw -w 256 -h 256 -o output.png input.pdf
                     List<String> command_line_for_mupdf_tool = new ArrayList<>();
-                    command_line_for_mupdf_tool.add("mutool");
+                    command_line_for_mupdf_tool.add(External_application.MuPDF.get_command(context));
                     command_line_for_mupdf_tool.add("draw");
                     command_line_for_mupdf_tool.add("-w");
                     command_line_for_mupdf_tool.add(""+icon_factory_request.icon_size);
@@ -581,7 +581,7 @@ TODO:
                     // gm convert -density 300 -resize 256x256 -quality 90 input.pdf output.png
                     /*List<String> command_line_for_GraphicsMagic = new ArrayList<>();
                     command_line_for_GraphicsMagic.add(External_application.GraphicsMagick.get_command(context));
-                    command_line_for_GraphicsMagic.add("convert");
+                    command_line_for_MagicMagic.add("convert");
                     command_line_for_GraphicsMagic.add("-density");
                     command_line_for_GraphicsMagic.add("300");
                     command_line_for_GraphicsMagic.add("-resize");
@@ -597,6 +597,9 @@ TODO:
                     Execute_result res = Execute_command.execute_command_list(command_line_for_mupdf_tool, wd, 2000, sb,context);
                     if ( !res.status())
                     {
+                        context.log(Logger.warning+"Failed to generate PDF icon with mutool. Error: " + res.output());
+
+                        // Try fallback to GraphicsMagick
                         List<String> verify = new ArrayList<>();
                         verify.add(External_application.GraphicsMagick.get_command(context));
                         verify.add("--version");
@@ -606,6 +609,9 @@ TODO:
                         {
                             Booleans.manage_show_graphicsmagick_install_warning(context);
                         }
+
+                        // Log that mutool is not working
+                        context.log(Logger.warning+"PDF icon generation failed with mutool. Consider installing MuPDF tools or using GraphicsMagick as fallback.");
                         return null;
                     }
                     if ( pdf_dbg) context.log(sb.toString());

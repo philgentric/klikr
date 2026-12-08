@@ -24,7 +24,7 @@ import java.util.concurrent.CountDownLatch;
 public class My_colors
 //**********************************************************
 {
-
+    private static final boolean dbg = false;
     public static final String NO_COLOR = "NO_COLOR";
 
     public static Map<String,My_color> all_colors = new HashMap<>();
@@ -133,6 +133,7 @@ public class My_colors
     public static Color load_color_for_path(Path folderPath, Kontext context)
     //**********************************************************
     {
+
         Path color_file = Path.of(folderPath.toAbsolutePath().toString(),".color");
         try {
             List<String> lines = Files.readAllLines(color_file, StandardCharsets.UTF_8);
@@ -148,7 +149,7 @@ public class My_colors
             }
             try {
                 Color c = Color.valueOf(lines.get(0));
-                context.log(Logger.ok+" OK: color  identified =>"+lines.get(0)+" as" + c.toString()+"<= for path: "+folderPath);
+                if (dbg) context.log(Logger.ok+" OK: color  identified =>"+lines.get(0)+" as" + c.toString()+"<= for path: "+folderPath);
                 return c;
             } catch ( Exception e) {
                 context.log(Logger.error+"WARNING: color not identified  =>"+lines.get(0)+"<= for path: "+folderPath);

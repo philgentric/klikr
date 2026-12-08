@@ -244,7 +244,29 @@ public enum External_application
             case Ffprobe -> "/opt/homebrew/bin/ffprobe";
             case Vips -> "not used";
             case GraphicsMagick -> "/opt/homebrew/bin/gm";
-            case MuPDF -> "/opt/homebrew/bin/mutool";
+            case MuPDF -> {
+                // For mutool, also check alternative paths in case of different Homebrew installations
+                String[] possiblePaths = {
+                    "/opt/homebrew/bin/mutool",
+                    "/usr/local/bin/mutool",
+                    "mutool"  // fallback to system PATH
+                };
+
+                for (String path : possiblePaths) {
+                    try {
+                        ProcessBuilder pb = new ProcessBuilder("which", path);
+                        Process process = pb.start();
+                        int exitCode = process.waitFor();
+                        if (exitCode == 0) {
+                            yield path;
+                        }
+                    } catch (Exception e) {
+                        // continue to next path
+                    }
+                }
+                // If all paths fail, return the most likely one
+                yield "/opt/homebrew/bin/mutool";
+            }
             case MediaInfo -> "/opt/homebrew/bin/mediainfo";
         };
     }
