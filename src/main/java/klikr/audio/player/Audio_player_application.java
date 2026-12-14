@@ -70,7 +70,7 @@ public class Audio_player_application extends Application
                     //Old_Audio_player_with_playlist.on_ui_changed(s,Shared_services.aborter(),context);
                 }
             };
-            klikr_communicator.set_on_appearance_changed(on_appearance_changed);
+            klikr_communicator.register_on_appearance_changed(on_appearance_changed);
         }
         else
         {

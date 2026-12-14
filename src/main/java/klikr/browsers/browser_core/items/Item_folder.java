@@ -10,6 +10,7 @@ import javafx.scene.text.TextAlignment;
 import klikr.Window_builder;
 import klikr.Window_type;
 import klikr.util.Drag_and_drop;
+import klikr.util.execute.actor.Actor;
 import klikr.util.images.Image_and_properties;
 import klikr.util.images.Image_properties;
 import klikr.util.P2S;
@@ -368,7 +369,6 @@ public class Item_folder extends Item implements Icon_destination
 
         returned_button.setOnAction(event -> {
             if ( dbg) item_context.log("Button pressed for folder:"+text);
-            //Path local_item_path = get_item_path();
             if (item_context.item_path == null)
             {
                 // protect crash when going up: root has no parent
@@ -381,32 +381,42 @@ public class Item_folder extends Item implements Icon_destination
 
             if( dbg) item_context.log("Item_folder button setOnAction calling replace_different_folder");
 
-            // this works when going "down", path is the new target path, therefore going back is the parent of that
-            Path old_folder_path = item_context.item_path.getParent();
-            if ( item_context.item_path.getParent() != null)
-            {
-                // this works when going up
-                if ( dbg) item_context.log("is_up_button");
-                old_folder_path = item_context.item_path.getParent();
-            }
-            item_context.log("old_folder_path="+old_folder_path);
-            item_context.log("top_left_provider.get_top_left()="+top_left_provider.get_top_left());
-
-            Window_builder.replace_different_folder(
-                    item_context.application,
-                    shutdown_target,
-                    Window_type.File_system_2D,
-                    new Path_list_provider_for_file_system(item_context.item_path,item_context.context),
-                    old_folder_path,
-                    top_left_provider.get_top_left(),
-                    item_context.context);
-
+            Actor_engine.execute((Runnable) () -> replace_different_folder_in_thread(item_context, top_left_provider, shutdown_target),"replace_different_folder_in_thread",item_context.context.logger());
         });
 
         Drag_and_drop.init_drag_and_drop_receiver_side(item_context.path_list_provider.get_move_in_provider(),returned_button,item_context.item_path,item_context.is_trash,item_context.context);
 
         give_a_menu_to_the_button(item_context,returned_button,null);
         return returned_button;
+    }
+
+    //**********************************************************
+    private static void replace_different_folder_in_thread(
+            Item_context  item_context,
+            Top_left_provider top_left_provider,
+            Shutdown_target shutdown_target)
+    //**********************************************************
+    {
+        // this works when going "down", path is the new target path, therefore going back is the parent of that
+        Path old_folder_path = item_context.item_path.getParent();
+        if ( item_context.item_path.getParent() != null)
+        {
+            // this works when going up
+            if ( dbg) item_context.log("is_up_button");
+            old_folder_path = item_context.item_path.getParent();
+        }
+        item_context.log("old_folder_path="+old_folder_path);
+        item_context.log("top_left_provider.get_top_left()="+top_left_provider.get_top_left());
+
+        Window_builder.replace_different_folder(
+                item_context.application,
+                shutdown_target,
+                Window_type.File_system_2D,
+                new Path_list_provider_for_file_system(item_context.item_path,item_context.context),
+                old_folder_path,
+                top_left_provider.get_top_left(),
+                item_context.context);
+
     }
 
 

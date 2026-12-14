@@ -15,7 +15,6 @@ import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 import javafx.stage.Window;
 import klikr.*;
-import klikr.browsers.Browser_for_file_system_in_2D;
 import klikr.browsers.Selection_manager;
 import klikr.browsers.browser_core.virtual_landscape.UI_change_target;
 import klikr.look.my_i18n.My_I18n;
@@ -95,110 +94,121 @@ public abstract class Abstract_browser implements
     Kontext k)
     //**********************************************************
     {
-
-        Stage stage = new Stage();
-        Aborter aborter = new Aborter(name, k.logger());
-        this.context = new Kontext(stage,aborter, k.logger());
-        my_Stage = new My_Stage(context);
         this.background_color = background;
+        Aborter aborter = new Aborter(name, k.logger());
+        context = k; // ugly trick to avoid null pointer while do_it_on_fx_thread not finished
         ID = Window_manager.register();
-        if ( dbg)
-            context.log("AbstractBrowser constructor ID=" + ID);
+       
+        Abstract_browser abstract_browser = this;
+        Runnable do_it_on_fx_thread = () -> {
+            
+    Stage stage = new Stage();
+    context = new Kontext(stage,aborter, k.logger());
+    if ( dbg) context.log("AbstractBrowser constructor ID=" + ID);
+    my_Stage = new My_Stage(context);
+    
+    virtual_landscape = new Virtual_landscape(window_builder.application,window_builder.window_type,window_builder.path_list_provider, background_color,abstract_browser,abstract_browser,abstract_browser,abstract_browser,context);
 
-        virtual_landscape = new Virtual_landscape(window_builder.application,window_builder.window_type,window_builder.path_list_provider, background_color,this,this,this,this,context);
+    Consumer<String> on_appearance_changed = new Consumer<String>() {
+        @Override
+        public void accept(String s) {
+            Non_booleans_properties.force_reload_from_disk();
+            String new_ui_option = s.split(" ")[1];
+            context.log("Klikr UI_CHANGED RECEIVED, msg is "+new_ui_option);
+            My_I18n.reset();
+            Look_and_feel_manager.reset();
+            Platform.runLater(() -> define_UI());
+        }
+    };
+    Klikr_communicator.instance.register_on_appearance_changed(on_appearance_changed);
 
-        Consumer<String> on_appearance_changed = new Consumer<String>() {
-            @Override
-            public void accept(String s) {
-                Non_booleans_properties.force_reload_from_disk();
-                String new_ui_option = s.split(" ")[1];
-                context.log("Klikr UI_CHANGED RECEIVED, msg is "+new_ui_option);
-                My_I18n.reset();
-                Look_and_feel_manager.reset();
-                Platform.runLater(() -> define_UI());
-            }
-        };
-        Klikr_communicator.instance.set_on_appearance_changed(on_appearance_changed);
-
-        my_Stage.get_Stage().setOnCloseRequest(event -> {
-            //context.log(Stack_trace_getter.get_stack_trace("never happens? AbstractBrowser setOnCloseRequest "));
-            shutdown();
-        });
+    my_Stage.get_Stage().setOnCloseRequest(event -> {
+        //context.log(Stack_trace_getter.get_stack_trace("never happens? AbstractBrowser setOnCloseRequest "));
+        shutdown();
+    });
 
 
-        double x = 0;
-        double y = 0;
-        double width = 2400 / 2.0;
-        double height = 1080 - y;
-        if (window_builder.rectangle != null)
+    double x = 0;
+    double y = 0;
+    double width = 2400 / 2.0;
+    double height = 1080 - y;
+    if (window_builder.rectangle != null)
+    {
+        x = window_builder.rectangle.getMinX();
+        y = window_builder.rectangle.getMinY();
+        width = window_builder.rectangle.getWidth();
+        height = window_builder.rectangle.getHeight();
+    }
+    else
+    {
+        Rectangle2D r = Non_booleans_properties.get_window_bounds(BROWSER_WINDOW);
+        if (r != null)
         {
-            x = window_builder.rectangle.getMinX();
-            context.log("Klikr Rectangle MinX=" + x);
-            y = window_builder.rectangle.getMinY();
-            width = window_builder.rectangle.getWidth();
-            height = window_builder.rectangle.getHeight();
+            x = r.getMinX();
+            y = r.getMinY();
+            width = r.getWidth();
+            height = r.getHeight();
+        }
+    }
+    if (dbg)
+        context.log("NEW Abstract_browser "+x+","+y);
+
+    my_Stage.get_Stage().setX(x);
+    my_Stage.get_Stage().setY(y);
+    my_Stage.get_Stage().setWidth(width);
+    my_Stage.get_Stage().setHeight(height);
+    my_Stage.get_Stage().show();
+
+    Look_and_feel_manager.set_icon_for_main_window(badge, Look_and_feel_manager.Icon_type.KLIK, context);
+
+    if ( window_builder.window_type != Window_type.Search_results)
+    {
+        //record in history
+        Optional<Path> op = window_builder.path_list_provider.get_folder_path();
+        if (op.isEmpty())
+        {
+            context.log(Logger.warning+"weird: no path to record in history");
+        }
+        else {
+            String path_for_history = op.get().toString();
+            History_engine.get(context).record(path_for_history);
+        }
+
+    }
+
+    set_title();
+
+
+    ChangeListener<Number> change_listener = (observableValue, number, t1) -> {
+        record_stage_bounds();
+    };
+    my_Stage.get_Stage().xProperty().addListener(change_listener);
+    my_Stage.get_Stage().yProperty().addListener(change_listener);
+
+    virtual_landscape.redraw_fx(true,"AbstractBrowser constructor", true);
+
+    my_Stage.set_escape_event_handler(abstract_browser);
+
+    my_Stage.get_Stage().widthProperty().addListener((observable, oldValue, newValue) -> {
+        if (dbg) context.log("new browser width =" + newValue.doubleValue());
+        record_stage_bounds();
+        virtual_landscape.redraw_fx(false,"width changed by user", false);
+    });
+    my_Stage.get_Stage().heightProperty().addListener((observable, oldValue, newValue) -> {
+        record_stage_bounds();
+        virtual_landscape.redraw_fx(false,"height changed by user", false);
+    });
+
+
+        };
+        if (Platform.isFxApplicationThread())
+        {
+            do_it_on_fx_thread.run();
         }
         else
         {
-            Rectangle2D r = Non_booleans_properties.get_window_bounds(BROWSER_WINDOW);
-            if (r != null)
-            {
-                x = r.getMinX();
-                y = r.getMinY();
-                width = r.getWidth();
-                height = r.getHeight();
-            }
+            Platform.runLater(do_it_on_fx_thread);
         }
-        if (dbg)
-            context.log("NEW Abstract_browser "+x+","+y);
-
-        my_Stage.get_Stage().setX(x);
-        my_Stage.get_Stage().setY(y);
-        my_Stage.get_Stage().setWidth(width);
-        my_Stage.get_Stage().setHeight(height);
-        my_Stage.get_Stage().show();
-
-        Look_and_feel_manager.set_icon_for_main_window(badge, Look_and_feel_manager.Icon_type.KLIK, context);
-
-        if ( window_builder.window_type != Window_type.Search_results)
-        {
-            //record in history
-            Optional<Path> op = window_builder.path_list_provider.get_folder_path();
-            if (op.isEmpty())
-            {
-                context.log(Logger.warning+"weird: no path to record in history");
-            }
-            else {
-                String path_for_history = op.get().toString();
-                History_engine.get(context).record(path_for_history);
-            }
-
-        }
-
-        set_title();
-
-
-        ChangeListener<Number> change_listener = (observableValue, number, t1) -> {
-            record_stage_bounds();
-        };
-        my_Stage.get_Stage().xProperty().addListener(change_listener);
-        my_Stage.get_Stage().yProperty().addListener(change_listener);
-
-        virtual_landscape.redraw_fx(true,"AbstractBrowser constructor", true);
-
-        my_Stage.set_escape_event_handler(this);
-
-        my_Stage.get_Stage().widthProperty().addListener((observable, oldValue, newValue) -> {
-            if (dbg) context.log("new browser width =" + newValue.doubleValue());
-            record_stage_bounds();
-            virtual_landscape.redraw_fx(false,"width changed by user", false);
-        });
-        my_Stage.get_Stage().heightProperty().addListener((observable, oldValue, newValue) -> {
-            record_stage_bounds();
-            virtual_landscape.redraw_fx(false,"height changed by user", false);
-        });
-
-
     }
 
     @Override // Owner_provider
@@ -252,7 +262,7 @@ public abstract class Abstract_browser implements
         Feature_cache.string_deregister_all(virtual_landscape);
 
         virtual_landscape.stop_scan();
-        my_Stage.close();
+        Platform.runLater(()->my_Stage.close());
     }
 
 

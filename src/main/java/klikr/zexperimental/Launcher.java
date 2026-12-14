@@ -101,7 +101,7 @@ public class Launcher extends Application implements UI_change_target
             define_UI();
         };
         com = new Klikr_communicator("Launcher",context);
-        com.set_on_appearance_changed(on_appearance_changed);
+        com.register_on_appearance_changed(on_appearance_changed);
         com.start_as_singleton();
         on_started_received = () ->
         {

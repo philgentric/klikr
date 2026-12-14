@@ -240,6 +240,7 @@ public class Path_list_provider_for_file_system implements Path_list_provider
                 if (cache_creation_time > Files.getLastModifiedTime(folder_path).toMillis()) {
                     // cache was created AFTER the last change, so OK
                     faf = cached;
+                    context.log("FAF using cache from disk");
                 } else {
                     // cache is stale !
                     faf = null;
@@ -264,6 +265,7 @@ public class Path_list_provider_for_file_system implements Path_list_provider
             }
             if (rescan) {
                 faf = scan(aborter);
+                context.log("FAF scan done");
             }
             cached = faf;
             return faf;
@@ -279,6 +281,7 @@ public class Path_list_provider_for_file_system implements Path_list_provider
         File dir = folder_path.toFile();
         File[] files = dir.listFiles();
         if ( files == null) return new Files_and_folders(file_paths,folder_paths);
+        context.log("FAF Scanning "+files.length+" files in "+folder_path);
         for (File file : files)
         {
             if ( aborter.should_abort()) break;

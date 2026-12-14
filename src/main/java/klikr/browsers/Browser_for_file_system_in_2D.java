@@ -255,19 +255,21 @@ public class Browser_for_file_system_in_2D extends Abstract_browser implements F
         boolean monitor_this_folder = false;
         boolean is_volumes = Filesystem_item_modification_watcher.is_this_folder_showing_external_drives(op.get(), context.logger());
         if ( is_volumes) {
-            context.log("folder contains volumes");
             monitor_this_folder = true;
             Iterable<FileStore> stores = FileSystems.getDefault().getFileStores();
+
+            context.log("\nUNFINISHED FEATURE --------- volumes:");
             for (FileStore d : stores) {
                 try {
                     long size = d.getUsableSpace();
                     String s = Static_files_and_paths_utilities.get_1_line_string_for_byte_data_size(size, context);
 
-                    context.log(d.name() + " UsableSpace: " + s);
+                    context.log("FileStore "+d.name() + " UsableSpace: " + s);
                 } catch (IOException e) {
                     context.log_with_stack_trace_from_throwable(Logger.error, e);
                 }
             }
+            context.log("------------------\n");
         }
 
 

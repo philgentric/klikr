@@ -60,7 +60,7 @@ public class Klikr_communicator
 
 
     //**********************************************************
-    public void set_on_appearance_changed(Consumer<String> on_appearance_changed)
+    public void register_on_appearance_changed(Consumer<String> on_appearance_changed)
     //**********************************************************
     {
         this.on_appearance_changed = on_appearance_changed;
@@ -214,6 +214,7 @@ public class Klikr_communicator
                 }
                 ex.sendResponseHeaders(200, 0);
             } else {
+                // Method Not Allowed
                 ex.sendResponseHeaders(405, 0);
             }
             ex.close();

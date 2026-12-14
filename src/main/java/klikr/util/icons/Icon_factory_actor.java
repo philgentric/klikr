@@ -79,7 +79,7 @@ public class Icon_factory_actor implements Actor
     private static final boolean make_icon_dbg = false;
 
     private static final boolean verbose_dbg = false;
-    private static final boolean pdf_dbg = true;
+    private static final boolean pdf_dbg = false;
     private static final boolean aborting_dbg = false;
 
     private static final boolean use_icons_in_flight = true;
@@ -775,7 +775,7 @@ TODO:
                                 context.log(Logger.warning+" GIF icon resize failed " + icon_path.toAbsolutePath());
                                 return;
                             }
-                            if (pdf_dbg) context.log(sb.toString());
+                            if (pdf_dbg) context.log("pdf_dbg in Icon_factory_actor: "+ sb.toString());
                             try {
                                 if (Files.size(icon_path) == 0) {
                                     context.log(Logger.warning+" GIF icon resize failed " + icon_path.toAbsolutePath());

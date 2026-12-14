@@ -112,7 +112,7 @@ public record Start_context(List<String> args, String bet_full)
     {
         if ( args().size() < 1)
         {
-            System.out.println("no reply port looking at ->" + args()+"<-");
+            System.out.println("no reply port");
             return null;
         }
         String arg = args().get(0);
@@ -121,6 +121,7 @@ public record Start_context(List<String> args, String bet_full)
         }
         catch (NumberFormatException e)
         {
+            System.out.println(Logger.error+" reply port error ->" + args()+"<-"+e);
 
         }
         System.out.println("no reply port found in ->" + args()+"<-");
