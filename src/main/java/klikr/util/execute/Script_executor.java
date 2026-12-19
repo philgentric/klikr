@@ -227,6 +227,23 @@ public class Script_executor
                         context.log("          "+s);
                     }
                     context.log("*****************************************************");
+
+                    // Check if the failure is due to brew not being installed
+                    String contentStr = String.join("\n", content).toLowerCase();
+                    if (contentStr.contains("brew") && (contentStr.contains("not found"))) {
+                        // Show popup notification about Homebrew installation
+                        javafx.application.Platform.runLater(() -> {
+                            javafx.scene.control.Alert alert = new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.WARNING);
+                            alert.setTitle("Homebrew Not Found");
+                            alert.setHeaderText("Homebrew Installation Required");
+                            alert.setContentText("Homebrew is required for installing dependencies, but it appears to be missing from your system.\n\n" +
+                                "Please install Homebrew by running the following command in Terminal:\n\n" +
+                                "  /bin/bash -c \"$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)\"\n\n" +
+                                "After installing Homebrew, you can try installing the dependency again.");
+                            alert.initOwner(context.owner());
+                            alert.showAndWait();
+                        });
+                    }
                 } catch (IOException e) {
                     context.log("Script_executor: could not read log file: "+e);
                 }

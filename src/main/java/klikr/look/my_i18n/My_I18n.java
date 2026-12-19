@@ -89,7 +89,7 @@ public class My_I18n
             }
             else
             {
-                context.log_with_stack_trace(Logger.error+"BAD WARNING My_I18n ->" + key + "<- not found");
+                context.log_with_stack_trace(Logger.error+"BAD WARNING My_I18n ->" + key + "<- not found in "+locale.getDisplayName());
             }
             if ( ultra_dbg) {
                 context.log("the resource bundle contains these keys:");

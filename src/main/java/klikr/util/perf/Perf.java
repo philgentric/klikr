@@ -82,17 +82,17 @@ public class Perf implements AutoCloseable
     {
         if ( time > 1_000_000_000)
         {
-            return String.format("%.1f",time/1_000_000_000)+"s  ";
+            return String.format("%.1f",time/1_000_000_000)+" s  ";
         }
         if ( time > 1_000_000)
         {
-            return String.format("%.1f",time/1_000_000)+"ms ";
+            return String.format("%.1f",time/1_000_000)+"millis ";
         }
         if ( time > 1_000)
         {
-            return String.format("%.1f",time/1_000)+"us ";
+            return String.format("%.1f",time/1_000)+" micros ";
         }
-        return String.format("%.1f",time)+"ns ";
+        return String.format("%.1f",time)+" nanos ";
 
     }
 
