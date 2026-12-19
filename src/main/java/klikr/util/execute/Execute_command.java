@@ -162,18 +162,20 @@ public class Execute_command
             {
                 if ( !wd.exists())
                 {
+                    if ( logger!= null) logger.log(WORKING_DIR_DOES_NOT_EXIST);
                     return new Execute_result(false,WORKING_DIR_DOES_NOT_EXIST);
                 }
             }
+            if ( logger!= null) logger.log("process_builder.start() failed"+e1+"\n"+command_tokens);
             return new Execute_result(false,"process_builder.start() failed"+ e1);
         }
         catch (Exception e1)
         {
-            if ( logger!= null) logger.log("EXEC error: " + e1);
+            if ( logger!= null) logger.log("EXEC error: " + e1+"\n"+command_tokens);
             return new Execute_result(false,"process_builder.start() failed"+ e1);
         }
 
-        if ( logger!= null) logger.log("execute_command_list_no_wait done!");
+        if ( logger!= null) logger.log("execute_command_list_no_wait done! " + command_tokens);
 
         return new Execute_result(true,"execute_command_list_no_wait done");
     }

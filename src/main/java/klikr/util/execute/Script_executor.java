@@ -210,12 +210,14 @@ public class Script_executor
             int exit_code = process.waitFor();
 
 
-            queue.add("Process exited with code: " + exit_code);
+            queue.add("Process exited with code: " + exit_code+ " for "+lines);
             job.cancel();
+
+            context.log("\nScript_executor: process exited with code " + exit_code+ " for "+lines);
 
             if ( exit_code != 0 )
             {
-                context.log("\nWARNING: Script_executor: process exited with code " + exit_code);
+                context.log(Logger.warning+" WARNING: Script_executor: process exited with code " + exit_code);
                 context.log("Script_executor: log file is at: " + log_path.toAbsolutePath());
                 try {
                     List<String> content = Files.readAllLines(log_path);
