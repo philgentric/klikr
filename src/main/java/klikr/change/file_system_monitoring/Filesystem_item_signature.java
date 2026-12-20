@@ -7,18 +7,32 @@ import klikr.util.log.Logger;
 
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.nio.file.DirectoryStream;
 import java.nio.file.Files;
+import java.nio.file.LinkOption;
+import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
+import java.nio.file.attribute.BasicFileAttributes;
 import java.security.MessageDigest;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 
 // stores the signature of a folder or a file
+//
+// folder: one entry per direct child: name, kind, size and last-modified time,
+//         so that a file updated in place (same name, e.g. a new version synced by OneDrive)
+//         is detected, not only additions, deletions and renames
+// file:   size and last-modified time; the content is NOT read, because reading
+//         a cloud-only (OneDrive "Files On Demand") file every second would force its download
 //**********************************************************
 public class Filesystem_item_signature
 //**********************************************************
 {
-    byte[] file_signature_array; // MD5 hash of file content, null if file is a folder
-    String[] folder_signature_array; // list of files/folders, null if file is a file
+    String[] folder_signature_array; // sorted child entries, null if the item is a file
+    long file_size = -1;             // file only
+    long file_last_modified = -1;    // file only, in milliseconds
     final static int internal_hash_computation_buffer_size_in_bytes = 1024;
     final Logger logger;
 
@@ -36,40 +50,79 @@ public class Filesystem_item_signature
     {
         if ( Files.isDirectory(path))
         {
-            file_signature_array = null;
-            folder_signature_array = path.toFile().list();
-
-            if ( folder_signature_array ==null)
-            {
-                logger.log(Logger.error+"FATAL: Filesystem_item_signature scanning failed for "+path);
-                return File_status.FOLDER_NOT_FOUND;
-            }
-            // File.list() returns an OS dependent order, which is also user choice dependant
-            // so the same folder may show a different order at different times
-            // we must sort it to have a reproducible signature
-            Arrays.sort(folder_signature_array);
+            return init_folder(path);
         }
-        else
+        folder_signature_array = null;
+        try
         {
-            folder_signature_array = null;
-            Hash_and_status hash_and_status = get_file_hash(path, logger);
-            if ( hash_and_status.status() != File_status.OK)
-            {
-                return hash_and_status.status();
-            }
-            file_signature_array = hash_and_status.hash();
-            if ( file_signature_array ==null)
-            {
-                logger.log_with_stack_trace(Logger.error+"SHOULD NOT HAPPEN: Filesystem_item_signature file_signature_array == null for "+path);
-                return File_status.EXCEPTION;
-            }
-            if ( file_signature_array.length == 0)
-            {
-                logger.log_with_stack_trace(Logger.error+"SHOULD NOT HAPPEN: Filesystem_item_signature file_signature_array is empty for "+path);
-                return File_status.EXCEPTION;
-            }
+            BasicFileAttributes attributes = Files.readAttributes(path, BasicFileAttributes.class);
+            file_size = attributes.size();
+            file_last_modified = attributes.lastModifiedTime().toMillis();
+        }
+        catch (NoSuchFileException e)
+        {
+            // also happens transiently while an editor or a sync client replaces the file
+            return File_status.FILE_NOT_FOUND;
+        }
+        catch (IOException e)
+        {
+            logger.log("Filesystem_item_signature cannot read attributes of " + path + " because of: " + e);
+            return File_status.EXCEPTION;
         }
         return File_status.OK;
+    }
+
+    //**********************************************************
+    private File_status init_folder(Path path)
+    //**********************************************************
+    {
+        file_size = -1;
+        file_last_modified = -1;
+        List<String> entries = new ArrayList<>();
+        try (DirectoryStream<Path> stream = Files.newDirectoryStream(path))
+        {
+            for (Path child : stream)
+            {
+                entries.add(entry(child));
+            }
+        }
+        catch (NoSuchFileException e)
+        {
+            return File_status.FOLDER_NOT_FOUND;
+        }
+        catch (IOException | RuntimeException e)
+        {
+            // DirectoryIteratorException (a RuntimeException) wraps errors raised while iterating
+            logger.log("Filesystem_item_signature scanning failed for " + path + " because of: " + e);
+            return File_status.EXCEPTION;
+        }
+        folder_signature_array = entries.toArray(new String[0]);
+        // the listing order is OS dependent and may change between scans:
+        // sort it to have a reproducible signature
+        Arrays.sort(folder_signature_array);
+        return File_status.OK;
+    }
+
+    //**********************************************************
+    private static String entry(Path child)
+    //**********************************************************
+    {
+        String name = String.valueOf(child.getFileName());
+        try
+        {
+            // do not follow links: a dangling or slow link target must not break the scan
+            BasicFileAttributes attributes = Files.readAttributes(child, BasicFileAttributes.class, LinkOption.NOFOLLOW_LINKS);
+            // a sub-folder's size and date change when its own content changes on some file systems:
+            // keep only its name and kind, this watcher is not recursive
+            if (attributes.isDirectory()) return name + "\u0000d";
+            String kind = attributes.isSymbolicLink() ? "l" : "f";
+            return name + "\u0000" + kind + "\u0000" + attributes.size() + "\u0000" + attributes.lastModifiedTime().toMillis();
+        }
+        catch (IOException e)
+        {
+            // the child vanished between the listing and the stat: the next scan will see it gone
+            return name + "\u0000?";
+        }
     }
 
 
@@ -78,22 +131,18 @@ public class Filesystem_item_signature
     //**********************************************************
     {
         byte[] hash = null;
-        try {
-            FileInputStream fis = new FileInputStream(path.toFile());
+        try (FileInputStream fis = new FileInputStream(path.toFile()))
+        {
             byte[] buffer = new byte[internal_hash_computation_buffer_size_in_bytes];
 
             MessageDigest sha = MessageDigest.getInstance("MD5");
-            //sha.reset();
             for (;;)
             {
                 int available = fis.read(buffer, 0, internal_hash_computation_buffer_size_in_bytes);
                 if ( available == -1) break;
                 sha.update(buffer, 0, available);
             }
-            fis.close();
             hash = sha.digest();
-            //logger.log("\n the MD5 hash of " + path.toAbsolutePath() + " is " + new String(hash) + " " + sha.getDigestLength());
-
         } catch (FileNotFoundException e) {
             logger.log("Filesystem_item_signature get_file_hash() fails because of: " + e);
             return new Hash_and_status(new byte[0],File_status.FILE_NOT_FOUND);
@@ -109,24 +158,14 @@ public class Filesystem_item_signature
     public boolean is_same(Filesystem_item_signature other)
     //**********************************************************
     {
-        if ( file_signature_array == null)
+        if ( (folder_signature_array == null) != (other.folder_signature_array == null))
         {
-            // we are comparing folders
-            if ( folder_signature_array == null)
-            {
-                logger.log(Logger.error+"FATAL, Filesystem_item_signature file_signature_array = null ");
-                return true;
-            }
-            if ( folder_signature_array.length != other.folder_signature_array.length) return false;
-
-            if ( Arrays.mismatch(folder_signature_array,other.folder_signature_array) != -1) return false;
-
-            return true;
+            return false; // a file became a folder or the reverse
         }
-
-        if (file_signature_array.length == 0) return false;
-        if (other.file_signature_array.length != this.file_signature_array.length) return false;
-        if ( Arrays.mismatch(file_signature_array,other.file_signature_array) != -1) return false;
-        return true;
+        if ( folder_signature_array != null)
+        {
+            return Arrays.equals(folder_signature_array, other.folder_signature_array);
+        }
+        return file_size == other.file_size && file_last_modified == other.file_last_modified;
     }
 }

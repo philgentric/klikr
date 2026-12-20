@@ -3,10 +3,7 @@
 
 package klikr.util.execute;
 
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
+import java.util.concurrent.*;
 
 //**********************************************************
 public class Scheduled_thread_pool
@@ -14,20 +11,32 @@ public class Scheduled_thread_pool
 {
     private static ScheduledExecutorService executor;
 
+    // r runs many times, with delay
+    // an exception in r cancels all future runs
     //**********************************************************
     public static ScheduledFuture<?>  execute(Runnable r, long delay, TimeUnit tu)
     //**********************************************************
     {
-        if (executor == null) create_executor();
-        return executor.scheduleWithFixedDelay(r,delay,delay,tu);
+        return get_executor().scheduleWithFixedDelay(r,delay,delay,tu);
     }
 
-
+    // run r once after delay
     //**********************************************************
-    private static void create_executor()
+    public static ScheduledFuture<?> execute_once(Runnable r, int delay, TimeUnit tu)
     //**********************************************************
     {
-        executor = Executors.newScheduledThreadPool(40);
+        return get_executor().schedule(r,delay,tu);
     }
+
+
+    //**********************************************************
+    private static synchronized ScheduledExecutorService get_executor()
+    //**********************************************************
+    {
+        if ( executor == null) executor = new ScheduledThreadPoolExecutor(40);
+        return executor;
+
+    }
+
 
 }

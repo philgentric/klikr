@@ -130,7 +130,7 @@ public enum External_application
             case Ffmpeg, Ffprobe -> List.of("choco install ffmpeg -y");
             case Vips -> List.of("choco install vips -y");
             case GraphicsMagick -> List.of("choco install graphicsmagick -y");
-            case MuPDF -> List.of("choco install mupdf-tools -y");
+            case MuPDF -> List.of("choco install mupdf -y");
             case MediaInfo -> List.of("choco install mediainfo -y");
         };
     }
