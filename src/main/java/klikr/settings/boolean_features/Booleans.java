@@ -6,9 +6,11 @@ package klikr.settings.boolean_features;
 
 import javafx.application.Platform;
 import klikr.settings.File_storage;
+import klikr.top.External_application;
 import klikr.util.Kontext;
 import klikr.util.Shared_services;
 import klikr.util.ui.Popups;
+import klikr.settings.boolean_features.Feature;
 
 
 // these are user preferences that are saved to disk
@@ -74,7 +76,7 @@ public class Booleans
                 "\nOn Mac, type 'brew install ffmpeg' in a shell";
 
         Platform.runLater(()->{
-            if ( Popups.info_popup(msg, GOT_IT_DONT_SHOW_ME_THIS_AGAIN,context))
+            if ( Popups.info_popup_with_install_button(msg, GOT_IT_DONT_SHOW_ME_THIS_AGAIN, External_application.Ffmpeg, context))
             {
                 Feature_cache.update_cached_boolean(Feature.Show_ffmpeg_install_warning, false,context);
             }
@@ -96,7 +98,7 @@ public class Booleans
                 String msg = "Klikr uses the gm convert utility of graphicsmagick (gm) to support some features. " +
                         "\nIt is easy and free to install (http://www.graphicsmagick.org/)" +
                         "\nOn Mac, type: 'brew install graphicsmagick' in a shell";
-                if ( Popups.info_popup(msg,GOT_IT_DONT_SHOW_ME_THIS_AGAIN,context))
+                if ( Popups.info_popup_with_install_button(msg,GOT_IT_DONT_SHOW_ME_THIS_AGAIN,External_application.GraphicsMagick,context))
                 {
                     Feature_cache.update_cached_boolean(Feature.Show_graphicsmagick_install_warning, false,context);
                 }
@@ -120,7 +122,7 @@ public class Booleans
                 String msg = "Klikr uses the muPDF-tools utility to support some features. " +
                         "\nIt is easy and free to install (http://www.mupdf.com/)" +
                         "\nOn Mac, type: 'brew install mupdf-tools' in a shell";
-                if ( Popups.info_popup(msg,GOT_IT_DONT_SHOW_ME_THIS_AGAIN,context))
+                if ( Popups.info_popup_with_install_button(msg,GOT_IT_DONT_SHOW_ME_THIS_AGAIN,External_application.MuPDF,context))
                 {
                     Feature_cache.update_cached_boolean(Feature.Show_muPDFtools_install_warning, false,context);
                 }
@@ -145,7 +147,7 @@ public class Booleans
                 String msg = "Klikr uses the fpcalc utility of chromaprint for song similarity estimation. " +
                         "\nIt is easy and free to install (https://acoustid.org/chromaprint)" +
                         "\nOn Mac: use the launcher or type 'brew install chromaprint' in a shell";
-                if ( Popups.info_popup(msg,GOT_IT_DONT_SHOW_ME_THIS_AGAIN,context))
+                if ( Popups.info_popup_with_install_button(msg,GOT_IT_DONT_SHOW_ME_THIS_AGAIN,External_application.AcousticID_chromaprint_fpcalc,context))
                 {
                     Feature_cache.update_cached_boolean(Feature.Show_fpcalc_install_warning, false,context);
                 }
@@ -169,7 +171,7 @@ public class Booleans
                 String msg = "Klikr uses the convert utility of imagemagick ('magick'') to support some features. " +
                         "\nIt is easy and free to install (http://www.imagemagick.org/)" +
                         "\nOn Mac: use the launcher or type 'brew install imagemagick' in a shell";
-                if ( Popups.info_popup(msg,GOT_IT_DONT_SHOW_ME_THIS_AGAIN,context))
+                if ( Popups.info_popup_with_install_button(msg,GOT_IT_DONT_SHOW_ME_THIS_AGAIN,External_application.ImageMagick,context))
                 {
                     Feature_cache.update_cached_boolean(Feature.Show_imagemagick_install_warning, false,context);
                 }
@@ -193,7 +195,7 @@ public class Booleans
                 String msg = "Klikr uses the convert utility of imagemagick ('magick'') to support some features. " +
                         "\nIt is easy and free to install (http://www.imagemagick.org/)" +
                         "\nOn Mac: use the launcher or type 'brew install imagemagick' in a shell";
-                if ( Popups.info_popup(msg,GOT_IT_DONT_SHOW_ME_THIS_AGAIN,context))
+                if ( Popups.info_popup_with_install_button(msg,GOT_IT_DONT_SHOW_ME_THIS_AGAIN,External_application.MediaInfo,context))
                 {
                     Feature_cache.update_cached_boolean(Feature.Show_mediainfo_install_warning, false,context);
                 }
@@ -217,7 +219,7 @@ public class Booleans
                 String msg = "Klikr uses yt-dlp to support some features. " +
                         "\nIt is easy and free to install (https://github.com/yt-dlp/yt-dlp)" +
                         "\nOn Mac: use the launcher or type 'brew install yt-dlp' in a shell";
-                if ( Popups.info_popup(msg,GOT_IT_DONT_SHOW_ME_THIS_AGAIN,context))
+                if ( Popups.info_popup_with_install_button(msg,GOT_IT_DONT_SHOW_ME_THIS_AGAIN,External_application.Ytdlp,context))
                 {
                     Feature_cache.update_cached_boolean(Feature.Show_ytdlp_install_warning, false,context);
                 }
